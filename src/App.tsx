@@ -9,11 +9,13 @@ import SocialMediaSection from './components/SocialMediaSection';
 import WorldDriversChampion from './components/WorldDriversChampion';
 import PartnersMarquee from './components/PartnersMarquee';
 import Footer from './components/Footer';
+import MovingBackground from './components/MovingBackground';
 
 export default function App() {
   return (
     <div className="text-black text-[17.7778px] leading-[normal] w-full overflow-x-hidden" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
-      <div className="bg-[rgb(244,_244,_237)] text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
+      <MovingBackground />
+      <div className="bg-transparent text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
         <Header />
         <div className="overflow-clip relative w-full">
           <main>
