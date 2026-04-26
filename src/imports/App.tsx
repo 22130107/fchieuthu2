@@ -3,7 +3,7 @@ import React from 'react';
 
 export default function App() {
   return ( <div className="text-black text-[17.7778px] leading-[normal]" style={{"fontFamily":"sans-serif","textDecoration":"none","width":"1920px","transform":"scale(1)","margin":"auto"}}>
-  <div className="bg-[rgb(244,_244,_237)] text-[rgb(244,_244,_237)] text-[14px] leading-[20px]" style={{"fontFamily":"\"Mona Sans Variable\", Arial, sans-serif"}}>
+  <div className="bg-transparent text-[rgb(244,_244,_237)] text-[14px] leading-[20px]" style={{"fontFamily":"\"Mona Sans Variable\", Arial, sans-serif"}}>
     <div className="items-center flex justify-between pointer-events-none fixed left-[0%] top-[0%] right-[0%] z-[120]">
       <div className="items-center flex justify-between pointer-events-none relative w-full left-[0%] top-[0%] right-[0%] p-[22.2222px] z-[50]">
         <a href="https://landonorris.com/" className="block max-w-full origin-[0px_0px]">
@@ -1533,7 +1533,7 @@ export default function App() {
               </div>
             </div>
           </section>
-          <section className="relative bg-[rgb(244,_244,_237)] text-[rgb(40,_44,_32)] z-[0]">
+          <section className="relative bg-transparent text-[rgb(40,_44,_32)] z-[0]">
             <div className="h-[248.889px]"></div>
             <div className="ml-auto mr-auto relative w-full max-w-[1920px] p-[22.2222px] z-[5]">
               <div className="relative">
