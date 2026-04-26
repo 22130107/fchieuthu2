@@ -9,14 +9,19 @@ import SocialMediaSection from './components/SocialMediaSection';
 import WorldDriversChampion from './components/WorldDriversChampion';
 import PartnersMarquee from './components/PartnersMarquee';
 import Footer from './components/Footer';
+import NavigationMenu from './components/NavigationMenu';
 import MovingBackground from './components/MovingBackground';
+import { useState } from 'react';
 
 export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <div className="text-black text-[17.7778px] leading-[normal] w-full overflow-x-hidden" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
+    <div className="text-black text-[17.7778px] leading-[normal] w-full" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
       <MovingBackground />
       <div className="bg-transparent text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
-        <Header />
+        <Header onMenuClick={() => setIsMenuOpen(true)} />
+        {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
         <div className="overflow-clip relative w-full">
           <main>
             <div>

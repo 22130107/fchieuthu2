@@ -26,7 +26,7 @@ export default function WorldDriversChampion() {
                   </div>
                 </div>
                 <div
-                  aria-label="HIEUTHUHAI CONTACT"
+                  aria-label="ORANGE CONTACT"
                   className="uppercase whitespace-pre-line text-[20px] tracking-[-0.177778px]"
                   style={{ fontVariationSettings: '"wdth" 81.3, "wght" 812' }}
                 >
@@ -34,7 +34,7 @@ export default function WorldDriversChampion() {
                     className="inline-block relative uppercase"
                     style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 81.3, "wght" 812', textDecoration: 'none' }}
                   >
-                    HIEUTHUHAI CONTACT
+                    ORANGE CONTACT
                   </span>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function WorldDriversChampion() {
               </div>
               <a
                 href={CONTACT_HREF}
-                className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
+                className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[#FFB7C5] border-[#FFB7C5] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
               >
                 <div className="items-center flex justify-center gap-[11.1111px]">
                   <div className="overflow-clip">

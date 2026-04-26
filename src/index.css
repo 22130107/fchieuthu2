@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Yellowtail&display=swap');
 
 :root {
   --text: #6b6375;
@@ -70,7 +71,7 @@ body {
 html {
   width: 100%;
   min-height: 100%;
-  overflow-y: scroll; /* Use browser/page scrollbar (outer scroll) */
+  overflow-y: auto;
   overflow-x: hidden;
 }
 

@@ -1,7 +1,11 @@
 import React from 'react';
 
-export default function Header() {
-  const BRAND_NAME = 'HIEUTHUHAI';
+interface HeaderProps {
+  onMenuClick?: () => void;
+}
+
+export default function Header({ onMenuClick }: HeaderProps) {
+  const BRAND_NAME = 'ORANGE';
   const CONTACT_HREF = 'mailto:business@landonorris.com';
 
   return (
@@ -20,7 +24,7 @@ export default function Header() {
         <div className="items-start flex justify-start origin-[100%_0px] gap-[11.1111px]">
           <a
             href={CONTACT_HREF}
-            className="items-center border flex justify-center max-w-full h-[66.6667px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] text-[rgb(40,_44,_32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
+            className="items-center border flex justify-center max-w-full h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] text-[rgb(40,_44,_32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem] pointer-events-auto"
           >
             <div className="items-center flex justify-center gap-[11.1111px]">
               <div className="items-center aspect-square flex justify-center relative w-[21.3333px]">
@@ -58,7 +62,8 @@ export default function Header() {
           <button
             aria-label="Open navigation menu"
             role="button"
-            className="items-center aspect-square flex justify-center text-center w-[66.6667px] h-[66.6667px] bg-black/0 text-[rgb(17,_17,_18)] rounded-[0.822225rem]"
+            onClick={onMenuClick}
+            className="items-center aspect-square flex justify-center text-center w-[66.6667px] h-[66.6667px] bg-black/0 text-[rgb(17,_17,_18)] rounded-[0.822225rem] pointer-events-auto"
             style={{ appearance: "button" }}
           >
             <div className="text-center w-[66.6667px] h-[66.6667px]">

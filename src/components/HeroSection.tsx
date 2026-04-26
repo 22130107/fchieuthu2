@@ -1,7 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import heroSignatureSvg from '../assets/hero-signature.svg?raw';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +18,38 @@ const HERO_ABSTRACT_ORBS = [
   { left: '88%', top: '56%', size: 17, speed: 0.95, alpha: 0.22 },
   { left: '93%', top: '18%', size: 8, speed: 1.6, alpha: 0.16 },
 ];
+
+const ORANGE_SIGNATURE_SVG = `
+<svg viewBox="0 0 1020 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="signature-mask">
+      <path 
+        id="mask-path"
+        d="M220,160 L850,160" 
+        fill="none" 
+        stroke="white" 
+        stroke-width="400" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+  <text 
+    x="58.5%" 
+    y="48%" 
+    text-anchor="middle" 
+    dominant-baseline="middle" 
+    font-family="'Yellowtail', cursive" 
+    font-size="240" 
+    fill="#FFB7C5"
+    stroke="#FFB7C5"
+    stroke-width="0"
+    mask="url(#signature-mask)"
+  >
+    orange
+  </text>
+</svg>
+`;
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,12 +93,13 @@ export default function HeroSection() {
         const image = imageRef.current;
         const signature = signatureRef.current;
         const signatureSvg = signature.querySelector('svg');
-        const signaturePaths = Array.from(signature.querySelectorAll('path')) as SVGPathElement[];
+        const signatureElements = Array.from(signature.querySelectorAll('path, text')) as (SVGPathElement | SVGTextElement)[];
+        const maskPath = signature.querySelector('#mask-path') as SVGPathElement | null;
         const refreshTrigger = () => ScrollTrigger.refresh();
-        const signatureColor = '#caff00';
-        const orderedSignaturePaths = [...signaturePaths].sort((a, b) => {
-          const boxA = a.getBBox();
-          const boxB = b.getBBox();
+        const signatureColor = '#FFB7C5'; // Cherry Blossom Pink (Hồng Phấn)
+        const orderedSignatureElements = maskPath ? [maskPath] : [...signatureElements].sort((a, b) => {
+          const boxA = (a as SVGGraphicsElement).getBBox();
+          const boxB = (b as SVGGraphicsElement).getBBox();
           if (boxA.x !== boxB.x) return boxA.x - boxB.x;
           return boxA.y - boxB.y;
         });
@@ -94,24 +126,44 @@ export default function HeroSection() {
         }
 
         signature.style.filter = 'none';
-        const pathLengths = orderedSignaturePaths.map((path) => {
-          const signatureLength = path.getTotalLength();
-          path.setAttribute('vector-effect', 'non-scaling-stroke');
-          gsap.set(path, {
-            fill: 'none',
-            fillOpacity: 0,
-            stroke: signatureColor,
-            strokeOpacity: 1,
-            strokeWidth: 2.6,
-            strokeLinecap: 'round',
-            strokeLinejoin: 'round',
-            strokeDasharray: signatureLength,
-            strokeDashoffset: signatureLength,
-            opacity: 1,
-          });
-          return signatureLength;
+        const elementLengths = orderedSignatureElements.map((el) => {
+          if (el instanceof SVGPathElement) {
+            const length = el.getTotalLength();
+            // If it's the mask path, we don't want the vector-effect or visibility properties of a normal signature path
+            if (el.id === 'mask-path') {
+              gsap.set(el, {
+                strokeDasharray: length,
+                strokeDashoffset: length,
+              });
+              return length;
+            }
+            
+            el.setAttribute('vector-effect', 'non-scaling-stroke');
+            gsap.set(el, {
+              fill: 'none',
+              fillOpacity: 0,
+              stroke: signatureColor,
+              strokeOpacity: 0,
+              strokeWidth: 3.2,
+              strokeLinecap: 'round',
+              strokeLinejoin: 'round',
+              strokeDasharray: length,
+              strokeDashoffset: length,
+              opacity: 1,
+            });
+            return length;
+          } else {
+            // Text element should be visible (but it's masked)
+            gsap.set(el, {
+              fill: signatureColor,
+              stroke: signatureColor,
+              opacity: 1,
+              strokeOpacity: 1,
+            });
+            return 500;
+          }
         });
-        const totalPathLength = pathLengths.reduce((sum, len) => sum + len, 0);
+        const totalElementsLength = elementLengths.reduce((sum, len) => sum + len, 0);
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
@@ -135,7 +187,7 @@ export default function HeroSection() {
           ease: 'power2.out',
         });
         tl.to(darkTone, {
-          opacity: 0.78,
+          opacity: 1,
           duration: 0.6,
           ease: 'power2.out',
         }, 0);
@@ -160,19 +212,28 @@ export default function HeroSection() {
           ease: 'none',
         }, writeStart);
 
-        if (orderedSignaturePaths.length) {
+        if (orderedSignatureElements.length) {
           let currentStart = writeStart;
-          orderedSignaturePaths.forEach((path, index) => {
-            const segDuration = totalPathLength > 0
-              ? writeDuration * (pathLengths[index] / totalPathLength)
-              : writeDuration / orderedSignaturePaths.length;
+          orderedSignatureElements.forEach((el, index) => {
+            const segDuration = totalElementsLength > 0
+              ? writeDuration * (elementLengths[index] / totalElementsLength)
+              : writeDuration / orderedSignatureElements.length;
 
-            tl.to(path, {
-              strokeDashoffset: 0,
-              duration: segDuration,
-              ease: 'none',
-            }, currentStart);
-            tl.set(path, { fillOpacity: 0 }, currentStart + segDuration);
+            if (el instanceof SVGPathElement) {
+              tl.to(el, {
+                strokeDashoffset: 0,
+                strokeOpacity: 1,
+                duration: segDuration,
+                ease: 'none',
+              }, currentStart);
+            } else {
+              tl.to(el, {
+                strokeOpacity: 1,
+                fillOpacity: 1, // Solid fill
+                duration: segDuration,
+                ease: 'power2.inOut',
+              }, currentStart);
+            }
 
             currentStart += segDuration;
           });
@@ -384,10 +445,10 @@ export default function HeroSection() {
             ref={runningTextTopRef}
             className="absolute top-[34%] left-0 flex w-max whitespace-nowrap will-change-transform"
           >
-            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-[#caff00]">
+            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px #FFB7C5' }}>
               {HERO_RUNNING_TOP_TEXT}
             </span>
-            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-[#caff00]">
+            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px #FFB7C5' }}>
               {HERO_RUNNING_TOP_TEXT}
             </span>
           </div>
@@ -407,14 +468,14 @@ export default function HeroSection() {
         {/* Dark tone background while media shrinks */}
         <div
           ref={darkToneRef}
-          className="absolute inset-0 z-[5] pointer-events-none bg-[rgba(0,0,0,0.88)] opacity-0"
+          className="absolute inset-x-0 top-0 -bottom-[1px] z-[5] pointer-events-none bg-[rgba(0,0,0,0.75)] opacity-0"
         />
         
         {/* Media Wrapper */}
         <div className="absolute inset-0 z-30 pointer-events-none">
           <div
             ref={mediaFrameRef}
-            className="absolute left-1/2 top-[47%] h-screen w-screen overflow-hidden will-change-transform pointer-events-none"
+            className="absolute left-1/2 top-[47%] h-full w-full overflow-hidden will-change-transform pointer-events-none"
           >
             {/* Hero Video - Starts Full Screen */}
             <video 
@@ -434,7 +495,7 @@ export default function HeroSection() {
               ref={imageRef}
               src="/hero-image.jpg"
               alt="Hero Visual"
-              className="absolute inset-0 z-10 w-full h-full object-cover opacity-0 pointer-events-none"
+              className="absolute inset-0 z-10 w-full h-full object-cover object-[50%_12%] md:object-[50%_18%] opacity-0 pointer-events-none"
             />
           </div>
         </div>
@@ -445,7 +506,7 @@ export default function HeroSection() {
             <div
               ref={signatureRef}
               className="w-full opacity-0"
-              dangerouslySetInnerHTML={{ __html: heroSignatureSvg }}
+              dangerouslySetInnerHTML={{ __html: ORANGE_SIGNATURE_SVG }}
             />
           </div>
         </div>
