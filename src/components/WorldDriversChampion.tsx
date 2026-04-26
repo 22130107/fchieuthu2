@@ -1,6 +1,8 @@
 import React from 'react';
 
 export default function WorldDriversChampion() {
+  const CONTACT_HREF = 'mailto:business@landonorris.com';
+
   return (
     <section className="relative text-[rgb(40,_44,_32)]">
       <div className="absolute -top-px h-[142.222px] left-[0%] right-[0%] bg-[rgb(17,_17,_18)] z-[0]" style={{ clipPath: 'ellipse(70% 100% at 50% 0%)' }}></div>
@@ -24,7 +26,7 @@ export default function WorldDriversChampion() {
                   </div>
                 </div>
                 <div
-                  aria-label="LANDO STORE"
+                  aria-label="HIEUTHUHAI CONTACT"
                   className="uppercase whitespace-pre-line text-[20px] tracking-[-0.177778px]"
                   style={{ fontVariationSettings: '"wdth" 81.3, "wght" 812' }}
                 >
@@ -32,7 +34,7 @@ export default function WorldDriversChampion() {
                     className="inline-block relative uppercase"
                     style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 81.3, "wght" 812', textDecoration: 'none' }}
                   >
-                    LANDO STORE
+                    HIEUTHUHAI CONTACT
                   </span>
                 </div>
               </div>
@@ -91,17 +93,17 @@ export default function WorldDriversChampion() {
                 </p>
               </div>
               <a
-                href="https://landonorris.store/"
+                href={CONTACT_HREF}
                 className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
               >
                 <div className="items-center flex justify-center gap-[11.1111px]">
                   <div className="overflow-clip">
                     <div
-                      aria-label="Visit the store"
+                      aria-label="Contact"
                       className="font-extrabold uppercase whitespace-pre-line text-[17.7778px] leading-[17.7778px]"
                       style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(40, 44, 32) 0px 17.7778px 0px' }}
                     >
-                      {['V', 'i', 's', 'i', 't', ' ', 't', 'h', 'e', ' ', 's', 't', 'o', 'r', 'e'].map((letter, i) => (
+                      {['C', 'o', 'n', 't', 'a', 'c', 't'].map((letter, i) => (
                         <span
                           key={i}
                           className="inline-block uppercase"

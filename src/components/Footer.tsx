@@ -2,6 +2,7 @@ import React from 'react';
 import SocialMediaMarquee from './SocialMediaMarquee';
 
 export default function Footer() {
+  const CONTACT_HREF = 'mailto:business@landonorris.com';
   const pageLinks = [
     { label: 'Home', href: 'https://landonorris.com/' },
     { label: 'On Track', href: 'https://landonorris.com/on-track' },
@@ -59,10 +60,10 @@ export default function Footer() {
                       </a>
                     ))}
                   </div>
-                  <a href="https://store.landonorris.com/" className="block max-w-full text-[rgb(210,_255,_0)]">
+                  <a href={CONTACT_HREF} className="block max-w-full text-[rgb(210,_255,_0)]">
                     <div style={{ clipPath: 'polygon(0px -2%, 0px 94%, 100% 94%, 100% -2%)' }}>
                       <div
-                        aria-label="Store"
+                        aria-label="Contact"
                         className="font-extrabold uppercase whitespace-pre-line text-[22.2222px] leading-[22.2222px]"
                         style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(210, 255, 0) 0px 22.2222px 0px' }}
                       >
@@ -70,7 +71,7 @@ export default function Footer() {
                           className="inline-block relative uppercase"
                           style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(210, 255, 0) 0px 22.2222px 0px' }}
                         >
-                          {['S', 't', 'o', 'r', 'e'].map((letter, i) => (
+                          {['C', 'o', 'n', 't', 'a', 'c', 't'].map((letter, i) => (
                             <span
                               key={i}
                               className="inline-block uppercase"

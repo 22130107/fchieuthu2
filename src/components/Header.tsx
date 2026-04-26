@@ -1,25 +1,25 @@
 import React from 'react';
 
 export default function Header() {
+  const BRAND_NAME = 'HIEUTHUHAI';
+  const CONTACT_HREF = 'mailto:business@landonorris.com';
+
   return (
     <div className="items-center flex justify-between pointer-events-none fixed left-[0%] top-[0%] right-[0%] z-[120]">
       <div className="items-center flex justify-between pointer-events-none relative w-full left-[0%] top-[0%] right-[0%] p-[22.2222px] z-[50]">
-        <a href="https://landonorris.com/" className="block max-w-full origin-[0px_0px]">
-          <div className="h-[66.6667px]">
-            <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
-            <div className="inline fill-none size-full overflow-hidden align-middle">
-              <img
-                src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Fbe60a8ceb28bdde406cb5b921bcf48c1f107336d.svg?generation=1777189216774588&alt=media"
-                className="inline size-full"
-                alt="Logo"
-              />
-            </div>
-            <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
+        <a href="/" className="block max-w-full origin-[0px_0px]">
+          <div className="h-[66.6667px] flex items-center">
+            <span
+              className="font-extrabold uppercase tracking-[-0.04em] text-[32px] leading-none text-[rgb(17,_17,_18)]"
+              style={{ fontVariationSettings: '"wdth" 86, "wght" 850' }}
+            >
+              {BRAND_NAME}
+            </span>
           </div>
         </a>
         <div className="items-start flex justify-start origin-[100%_0px] gap-[11.1111px]">
           <a
-            href="https://store.landonorris.com/"
+            href={CONTACT_HREF}
             className="items-center border flex justify-center max-w-full h-[66.6667px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] text-[rgb(40,_44,_32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
           >
             <div className="items-center flex justify-center gap-[11.1111px]">
@@ -30,7 +30,7 @@ export default function Header() {
                     <img
                       src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F7aa88c4c8cbe1d77e2c8e70bb0b1d05885d12b9f.svg?generation=1777189216780603&alt=media"
                       className="block size-full"
-                      alt="Store icon"
+                      alt="Contact icon"
                     />
                   </div>
                   <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
@@ -38,11 +38,11 @@ export default function Header() {
               </div>
               <div className="overflow-clip">
                 <div
-                  aria-label="Store"
+                  aria-label="Contact"
                   className="font-extrabold uppercase whitespace-pre-line text-[22.2222px] leading-[22.2222px]"
                   style={{ fontVariationSettings: '"wdth" 86', textShadow: "rgb(40, 44, 32) 0px 22.2222px 0px" }}
                 >
-                  {['S', 't', 'o', 'r', 'e'].map((letter, i) => (
+                  {['C', 'o', 'n', 't', 'a', 'c', 't'].map((letter, i) => (
                     <span
                       key={i}
                       className="inline-block uppercase"
@@ -75,18 +75,16 @@ export default function Header() {
         </div>
         <div className="items-center flex h-full justify-center pointer-events-none absolute left-[0%] top-[0%] right-[0%] z-[1]">
           <a
-            href="https://landonorris.com/"
+            href="/"
             className="items-center flex justify-center max-w-full text-[rgb(84,_87,_76)] gap-[22.2222px]"
           >
-            <div className="w-[48.8889px] h-[48.8889px] text-[rgb(75,_78,_67)]">
-              <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
-              <img
-                src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Fd55811a344f48c97269c9593b1d2d184b8727167.png?generation=1777189216776637&alt=media"
-                className="inline-block size-full overflow-clip aspect-[auto_48_/_48]"
-                style={{ textDecoration: "none" }}
-                alt="Center logo"
-              />
-              <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
+            <div className="w-[48.8889px] h-[48.8889px] text-[rgb(75,_78,_67)] rounded-full border border-[rgba(75,78,67,0.35)] flex items-center justify-center">
+              <span
+                className="font-extrabold uppercase text-[12px] tracking-[0.08em] leading-none"
+                style={{ fontVariationSettings: '"wdth" 86, "wght" 850' }}
+              >
+                HTH
+              </span>
             </div>
           </a>
         </div>
