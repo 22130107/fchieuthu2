@@ -18,12 +18,10 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  if (isLoading) {
-    return <LoadingScreen onComplete={() => setIsLoading(false)} />;
-  }
-
   return (
     <div className="text-black text-[17.7778px] leading-[normal] w-full" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      
       <MovingBackground />
       <div className="bg-transparent text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
         <Header onMenuClick={() => setIsMenuOpen(true)} />
