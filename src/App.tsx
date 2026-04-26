@@ -11,10 +11,16 @@ import PartnersMarquee from './components/PartnersMarquee';
 import Footer from './components/Footer';
 import NavigationMenu from './components/NavigationMenu';
 import MovingBackground from './components/MovingBackground';
+import LoadingScreen from './components/LoadingScreen';
 import { useState } from 'react';
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  if (isLoading) {
+    return <LoadingScreen onComplete={() => setIsLoading(false)} />;
+  }
 
   return (
     <div className="text-black text-[17.7778px] leading-[normal] w-full" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
