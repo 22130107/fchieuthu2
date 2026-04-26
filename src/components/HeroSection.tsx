@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import NextRaceCard from './NextRaceCard';
+import gsap from 'gsap';
 
 export default function HeroSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.letter', {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.05,
+        ease: 'power3.out',
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="relative h-[1710px]">
+    <div className="relative h-[1710px]" ref={containerRef}>
       <div className="sticky top-0">
         <section className="relative z-[10]">
           <div className="items-center flex justify-center ml-auto mr-auto relative w-full min-h-[855px] pt-0 pb-0">
@@ -35,10 +52,10 @@ export default function HeroSection() {
                       {'Message from lando'.split('').map((letter, i) => (
                         <span
                           key={i}
-                          className="inline-block text-center uppercase translate-y-[1.62854e-08%]"
+                          className="letter inline-block text-center uppercase"
                           style={{ fontVariationSettings: '"wdth" 100, "wght" 700', textDecoration: "none" }}
                         >
-                          {letter}
+                          {letter === ' ' ? '\u00A0' : letter}
                         </span>
                       ))}
                     </div>
