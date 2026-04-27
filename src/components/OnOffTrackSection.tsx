@@ -160,18 +160,18 @@ export default function OnOffTrackSection() {
               </div>
             </div>
             <div className="absolute left-[0%] top-[0%] right-[0%] bottom-[0%] z-[0]">
-              <div className="items-start flex justify-end absolute h-[775.229px] left-[0%] bottom-[0%] aspect-[834_/_1984]">
+              <div className="items-end flex justify-end absolute h-full left-[-5%] bottom-[0%]">
                 <img
                   alt="Lando Norris wearing a lime helmet, side profile"
-                  src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F56fdc4813349b5cf617dafb369200b71cb208f1a.webp?generation=1776330604355067&alt=media"
-                  className="block size-full object-cover overflow-clip align-middle translate-x-[-8.31014e-08px]"
+                  src="/bgr.png"
+                  className="block h-[85%] w-auto object-contain overflow-clip align-bottom"
                 />
               </div>
-              <div className="items-start flex justify-start absolute h-[775.229px] right-[0%] bottom-[0%] aspect-[898_/_1984]">
+              <div className="items-end flex justify-start absolute h-full right-[-5%] bottom-[0%]">
                 <img
                   alt="Lando Norris wearing a fleece side profile"
-                  src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Ff32ad848f2685c4a33057eb9d4e93794d2b41597.webp?generation=1776330604355043&alt=media"
-                  className="block size-full object-cover overflow-clip align-middle translate-x-[8.31014e-08px]"
+                  src="/bgr1.png"
+                  className="block h-[85%] w-auto object-contain overflow-clip align-bottom"
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function OnOffTrackSection() {
         <div className="items-start flex justify-center overflow-clip relative min-h-[855px]">
           <img
             alt="Lando lifting helmet up"
-            src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Fa09f0915185c041eabefb641e77272ce7ce10ad9.webp?generation=1776330604355085&alt=media"
+            src="/orange.webp"
             className="block max-w-full object-cover overflow-clip absolute align-middle w-full h-[1026px] translate-y-[-171px] scale-[1.1_1.1]"
           />
         </div>

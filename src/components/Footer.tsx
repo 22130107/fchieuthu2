@@ -180,7 +180,7 @@ export default function Footer() {
               <div className="items-end flex justify-center pointer-events-none absolute left-[0%] right-[0%] bottom-[0%] z-[5]">
                 <div className="items-end flex justify-center pointer-events-none relative">
                   <img
-                    src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F70a59150db0b0d41b9497f3fd347d5ca92f6b5a3.webp?generation=1776330606984573&alt=media"
+                    src="/download.png"
                     className="block max-w-full overflow-clip pointer-events-none relative align-middle w-[866.667px] h-[708.889px] bottom-[-53.3333px] shrink-[0]"
                     alt="Lando Norris"
                   />

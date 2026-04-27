@@ -3,43 +3,43 @@ import React from 'react';
 export default function SocialMediaSection() {
   const socialImages = [
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Ff1c8cf2db2c40c2e4d0b12e458abab7cfbe141a0.webp?generation=1776330606803759&alt=media',
+      url: '/4.jpg',
       transform: 'translate-x-[-533.333px] translate-y-[129.778px] -rotate-21',
       scale: 'scale-[0.7756_0.7756]',
       zIndex: 'z-[1]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Ff8f0f3040d8d8ec84a47dde9e554bf1c7acf990a.webp?generation=1776330606867958&alt=media',
+      url: '/5.jpg',
       transform: 'translate-x-[-391.111px] translate-y-[71.1111px] -rotate-14',
       scale: 'scale-[0.8498_0.8498]',
       zIndex: 'z-[2]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F42514cb154d4d9b9ce96a6ae06a0c09bfe4079e7.webp?generation=1776330606923166&alt=media',
+      url: '/6.jpg',
       transform: 'translate-x-[-195.556px] translate-y-[23.1111px] -rotate-7',
       scale: 'scale-[0.9346_0.9346]',
       zIndex: 'z-[3]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Ff0bf9f9e5370f3063784e648dee31b0da0ce50ca.webp?generation=1776330606872652&alt=media',
+      url: '/7.jpg',
       transform: '',
       scale: '',
       zIndex: 'z-[10]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F41a08401a7375f9c3f3a33c53ca7ace9ac702a11.webp?generation=1776330606867911&alt=media',
+      url: '/8.jpg',
       transform: 'translate-x-[195.556px] translate-y-[23.1111px] rotate-7',
       scale: 'scale-[0.9346_0.9346]',
       zIndex: 'z-[3]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F601c419ade348a6a24bdc68f10d05478e5e3da94.webp?generation=1776330606872277&alt=media',
+      url: '/9.jpg',
       transform: 'translate-x-[391.111px] translate-y-[71.1111px] rotate-14',
       scale: 'scale-[0.8498_0.8498]',
       zIndex: 'z-[2]',
     },
     {
-      url: 'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Fc0e0c5bac0da2f192f350955f122a8dab40ce099.webp?generation=1776330606923211&alt=media',
+      url: '/10.jpg',
       transform: 'translate-x-[533.333px] translate-y-[129.778px] rotate-21',
       scale: 'scale-[0.7756_0.7756]',
       zIndex: 'z-[1]',
@@ -94,11 +94,11 @@ export default function SocialMediaSection() {
               </div>
             </h2>
 
-            <div className="items-center flex justify-center relative text-center w-full h-[640px]">
+            <div className="items-center flex justify-center relative text-center w-full h-[640px] group">
               {socialImages.map((image, idx) => (
                 <div
                   key={idx}
-                  className={`overflow-clip absolute text-center w-[355.556px] h-[622.222px] ${image.transform} ${image.scale} ${image.zIndex} shrink-[0] rounded-[3.684725rem]`}
+                  className={`overflow-clip absolute text-center w-[355.556px] h-[622.222px] ${image.transform} ${image.scale} ${image.zIndex} shrink-[0] rounded-[3.684725rem] transition-all duration-500 ease-out hover:scale-125 hover:z-[50] cursor-pointer hover:shadow-2xl group-hover:blur-[2px] hover:!blur-0 group-hover:brightness-75 hover:!brightness-100`}
                 >
                   <div className="size-full overflow-hidden absolute text-center left-0 top-0 right-[0%] bottom-[0%] bg-black">
                     <img

@@ -158,7 +158,7 @@ export default function HelmetSection() {
                 gridArea: '3 / 4 / 4 / 5',
               },
             ].map((helmet, idx) => (
-              <div key={idx} role="listitem" className="relative" style={{ gridArea: helmet.gridArea }}>
+              <div key={idx} role="listitem" className="relative border border-gray-700 rounded-lg p-4 hover:border-[rgb(210,255,0)] transition-colors" style={{ gridArea: helmet.gridArea }}>
                 <div className="relative">
                   <div className="flex relative w-full aspect-[406.89_/_411]">
                     <div className="items-center flex justify-center absolute left-[0%] top-[0%] right-[0%] bottom-[0%] z-[0]">

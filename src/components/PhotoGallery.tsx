@@ -125,6 +125,24 @@ export default function PhotoGallery() {
         ease: 'none',
       }, 0); // Start at the beginning of the timeline
 
+      // Animate all text elements to black - use ScrollTrigger progress
+      const textColorTween = tl.to('.reveal-text', {
+        color: 'rgb(0, 0, 0)',
+        ease: 'none',
+        onUpdate: function() {
+          // Get the main timeline progress
+          const progress = tl.progress();
+          const r = Math.round(180 - (180 * progress));
+          const g = Math.round(184 - (184 * progress));
+          const b = Math.round(165 - (165 * progress));
+          
+          const elements = document.querySelectorAll('.reveal-text');
+          elements.forEach((el: any) => {
+            el.style.setProperty('color', `rgb(${r}, ${g}, ${b})`, 'important');
+          });
+        }
+      }, 0);
+
       // Animate text reveals with staggered line-by-line pink block sweep
       const revealElements = gsap.utils.toArray('.reveal-text');
       
