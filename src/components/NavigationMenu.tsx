@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import MovingBackground from './MovingBackground';
 
 interface NavigationMenuProps {
   onClose?: () => void;
@@ -30,10 +31,10 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
   ];
 
   const socialLinks = [
-    { label: 'tiktok', href: 'https://www.tiktok.com/@landonorris' },
-    { label: 'instagram', href: 'https://www.instagram.com/lando' },
-    { label: 'youtube', href: 'https://www.youtube.com/landonorris04' },
-    { label: 'Twitch', href: 'https://www.twitch.tv/landonorris' },
+    { label: 'tiktok', href: 'https://www.tiktok.com/@orange97_' },
+    { label: 'instagram', href: 'https://www.instagram.com/orange.97_/?hl=vi' },
+    { label: 'youtube', href: 'https://www.youtube.com/watch?v=EmLfHg1SbnI&list=RDEmLfHg1SbnI&start_radio=1' },
+    { label: 'facebook', href: 'https://www.facebook.com/orangeofficial97?locale=vi_VN' },
   ];
 
   useLayoutEffect(() => {
@@ -102,10 +103,14 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
   };
 
   return (
-    <div
-      ref={containerRef}
-      className="fixed inset-0 bg-[rgb(40,_44,_32)] z-[200] flex items-center justify-center overflow-hidden"
-    >
+    <>
+      <div className="fixed inset-0 z-[199]">
+        <MovingBackground />
+      </div>
+      <div
+        ref={containerRef}
+        className="fixed inset-0 bg-[rgba(40,44,32,0.85)] backdrop-blur-sm z-[200] flex items-center justify-center overflow-hidden"
+      >
       <button 
         onClick={onClose}
         className="fixed top-8 right-8 w-16 h-16 flex items-center justify-center z-[210] text-[rgb(244,_244,_237)] text-5xl hover:scale-110 transition-transform"
@@ -170,6 +175,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
           backgroundSize: '800px',
         }}
       ></div>
-    </div>
+      </div>
+    </>
   );
 }

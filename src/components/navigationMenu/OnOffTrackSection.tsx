@@ -14,7 +14,7 @@ export default function OnOffTrackSection() {
                     <h2
                       aria-label="ON"
                       className="font-bold text-right uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px]"
-                      style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}
+                      style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750', color: '#FFB7C5' }}
                     >
                       <span
                         className="inline-block relative text-right uppercase"

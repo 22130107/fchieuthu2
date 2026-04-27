@@ -1,10 +1,60 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function WorldDriversChampion() {
   const CONTACT_HREF = 'mailto:business@landonorris.com';
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const textContainer = containerRef.current?.querySelector('.items-start.flex.flex-col');
+      const lineWrappers = gsap.utils.toArray('.champion-line-wrapper');
+      
+      if (textContainer) {
+        const tlChampion = gsap.timeline({
+          scrollTrigger: {
+            trigger: textContainer,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          }
+        });
+
+        lineWrappers.forEach((line: any, i: number) => {
+          const yellowBlock = line.querySelector('.yellow-block');
+          const text = line.querySelector('.text-content');
+
+          tlChampion
+            .fromTo(yellowBlock, 
+              { scaleX: 0, transformOrigin: 'left' },
+              { scaleX: 1, duration: 0.2, ease: 'power2.inOut' },
+              i * 0.08
+            )
+            .set(text, { opacity: 1 }, ">-0.1")
+            .to(yellowBlock, { 
+              scaleX: 0, 
+              transformOrigin: 'right', 
+              duration: 0.2, 
+              ease: 'power2.inOut' 
+            }, ">");
+        });
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const renderChampionLine = (children: React.ReactNode) => (
+    <span className="champion-line-wrapper inline-block relative overflow-hidden">
+      <span className="text-content inline-block opacity-0">{children}</span>
+      <span className="yellow-block absolute inset-0 bg-[#FFB7C5] scale-x-0 z-10" />
+    </span>
+  );
 
   return (
-    <section className="relative text-[rgb(40,_44,_32)]">
+    <section ref={containerRef} className="relative text-[rgb(40,_44,_32)]">
       <div className="absolute -top-px h-[142.222px] left-[0%] right-[0%] bg-[rgb(17,_17,_18)] z-[0]" style={{ clipPath: 'ellipse(70% 100% at 50% 0%)' }}></div>
       <div className="ml-auto mr-auto relative w-full pt-0 z-[1]">
         <div className="h-[142.222px]"></div>
@@ -30,12 +80,7 @@ export default function WorldDriversChampion() {
                   className="uppercase whitespace-pre-line text-[20px] tracking-[-0.177778px]"
                   style={{ fontVariationSettings: '"wdth" 81.3, "wght" 812' }}
                 >
-                  <span
-                    className="inline-block relative uppercase"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 81.3, "wght" 812', textDecoration: 'none' }}
-                  >
-                    ORANGE FANCLUB
-                  </span>
+                  {renderChampionLine("ORANGE FANCLUB")}
                 </div>
               </div>
               <div>
@@ -44,18 +89,9 @@ export default function WorldDriversChampion() {
                   className="font-bold uppercase whitespace-pre-line text-[124.444px] tracking-[-4.44444px] leading-[101.547px]"
                   style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
                 >
-                  <span
-                    className="inline-block relative uppercase"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                  >
-                    NỮ HOÀNG
-                  </span>
-                  <span
-                    className="inline-block relative uppercase"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                  >
-                    NHẠC VIỆT
-                  </span>
+                  {renderChampionLine("NỮ HOÀNG")}
+                  <br />
+                  {renderChampionLine("NHẠC VIỆT")}
                 </h2>
               </div>
               <div className="max-w-[576.667px]">
@@ -64,29 +100,16 @@ export default function WorldDriversChampion() {
                   className="whitespace-pre-line text-[22.2222px] tracking-[-0.222222px] leading-[27.7778px]"
                   style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}
                 >
-                  <span
-                    className="inline-block relative"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
-                  >
-                    Tham gia cộng đồng fan hâm mộ Orange để cập nhật
-                  </span>
-                  <span
-                    className="inline-block relative"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
-                  >
-                    những tin tức mới nhất, sự kiện đặc biệt và kết nối
-                  </span>
-                  <span
-                    className="inline-block relative"
-                    style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
-                  >
-                    với những người yêu nhạc Việt.
-                  </span>
+                  {renderChampionLine("Tham gia cộng đồng fan hâm mộ Orange để cập nhật")}
+                  <br />
+                  {renderChampionLine("những tin tức mới nhất, sự kiện đặc biệt và kết nối")}
+                  <br />
+                  {renderChampionLine("với những người yêu nhạc Việt.")}
                 </p>
               </div>
               <a
                 href={CONTACT_HREF}
-                className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[rgb(210,255,0)] border-[rgb(210,255,0)] text-[rgb(40,44,32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
+                className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[#FFB7C5] border-[#FFB7C5] text-[rgb(40,44,32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
               >
                 <div className="items-center flex justify-center gap-[11.1111px]">
                   <div className="overflow-clip">
@@ -122,7 +145,7 @@ export default function WorldDriversChampion() {
             </div>
             <div className="items-start flex justify-center overflow-clip absolute w-[291.111px] h-[211.111px] left-[-120px] bottom-[-120px] z-[0]">
               <img
-                src="/3.jpg"
+                src="/18.jpg"
                 className="block object-cover overflow-clip align-middle w-full h-[calc(100%+71.1111px)] translate-y-[-71.1111px] shrink-[0]"
                 alt="Product"
               />
@@ -131,14 +154,14 @@ export default function WorldDriversChampion() {
           <div className="relative" style={{ gridArea: '1 / 3 / 2 / 5' }}>
             <div className="items-start flex justify-center overflow-clip relative w-[700px] h-[925.556px] top-[-71.1111px]">
               <img
-                src="/orange1.webp"
+                src="/17.jpg"
                 className="block object-cover overflow-clip align-middle w-full h-[calc(100%+71.1111px)] translate-y-[-71.1111px] shrink-[0]"
                 alt="Lando Norris"
               />
             </div>
-            <div className="items-start flex justify-center overflow-clip absolute w-[444.444px] h-[317.778px] top-[142.222px] right-[-284.444px]">
+            <div className="items-start flex justify-center overflow-clip absolute w-[444.444px] h-[317.778px] top-[142.222px] right-[-134.444px] z-[10]">
               <img
-                src="/download.png"
+                src="/16.jpg"
                 className="block object-contain overflow-clip align-middle w-full h-[calc(100%+71.1111px)] translate-y-[-71.1111px] shrink-[0]"
                 alt="Product detail"
               />

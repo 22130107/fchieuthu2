@@ -28,14 +28,14 @@ export default function AboutSection() {
           tlAbout
             .fromTo(pinkBlock, 
               { scaleX: 0, transformOrigin: 'left' },
-              { scaleX: 1, duration: 0.2, ease: 'power2.inOut' },
-              i * 0.08 // Fast overlap stagger
+              { scaleX: 1, duration: 0.4, ease: 'power2.inOut' },
+              i * 0.15 // Tăng từ 0.08 lên 0.15 để chậm hơn
             )
-            .set(text, { opacity: 1 }, ">-0.1")
+            .set(text, { opacity: 1 }, ">-0.2")
             .to(pinkBlock, { 
               scaleX: 0, 
               transformOrigin: 'right', 
-              duration: 0.2, 
+              duration: 0.4, 
               ease: 'power2.inOut' 
             }, ">");
         });

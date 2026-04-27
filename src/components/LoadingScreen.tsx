@@ -70,14 +70,14 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
       </div>
 
       <div ref={textRef} className="relative z-10 flex flex-col items-center gap-8">
-        <div className="flex overflow-hidden">
+        <div className="flex overflow-hidden px-4">
           {brandName.map((char, i) => (
             <span
               key={i}
-              className="letter inline-block text-[12vw] font-black leading-none uppercase tracking-tighter"
+              className="letter inline-block text-[6vw] md:text-[7vw] font-black leading-none uppercase tracking-tighter"
               style={{ 
                 color: char === " " ? "transparent" : (i > 7 ? "#FFB7C5" : "white"),
-                width: char === " " ? "4vw" : "auto",
+                width: char === " " ? "2vw" : "auto",
                 fontVariationSettings: '"wdth" 100, "wght" 900'
               }}
             >

@@ -1,8 +1,59 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function OnOffTrackSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const textContainer = containerRef.current?.querySelector('.items-center.flex.justify-center');
+      const lineWrappers = gsap.utils.toArray('.onoff-line-wrapper');
+      
+      if (textContainer) {
+        const tlOnOff = gsap.timeline({
+          scrollTrigger: {
+            trigger: textContainer,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          }
+        });
+
+        lineWrappers.forEach((line: any, i: number) => {
+          const yellowBlock = line.querySelector('.yellow-block');
+          const text = line.querySelector('.text-content');
+
+          tlOnOff
+            .fromTo(yellowBlock, 
+              { scaleX: 0, transformOrigin: 'left' },
+              { scaleX: 1, duration: 0.4, ease: 'power2.inOut' },
+              i * 0.15
+            )
+            .set(text, { opacity: 1 }, ">-0.2")
+            .to(yellowBlock, { 
+              scaleX: 0, 
+              transformOrigin: 'right', 
+              duration: 0.4, 
+              ease: 'power2.inOut' 
+            }, ">");
+        });
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const renderOnOffLine = (children: React.ReactNode) => (
+    <span className="onoff-line-wrapper inline-block relative overflow-hidden">
+      <span className="text-content inline-block opacity-0">{children}</span>
+      <span className="yellow-block absolute inset-0 bg-[#FFB7C5] scale-x-0 z-10" />
+    </span>
+  );
+
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       <div className="sticky top-0">
         <section className="text-[rgb(40,_44,_32)]">
           <div className="ml-auto mr-auto relative w-full pt-0 pr-[22.2222px] pb-0 pl-[22.2222px]">
@@ -13,27 +64,17 @@ export default function OnOffTrackSection() {
                   <div className="relative text-right">
                     <h2
                       aria-label="ON"
-                      className="font-bold text-right uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px]"
+                      className="font-bold text-right uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px] text-[#FFB7C5]"
                       style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}
                     >
-                      <span
-                        className="inline-block relative text-right uppercase"
-                        style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                      >
-                        ON
-                      </span>
+                      {renderOnOffLine("ON")}
                     </h2>
                     <h2
                       aria-label="TRACK"
                       className="font-bold text-right uppercase whitespace-pre-line text-[124.444px] tracking-[-4.44444px] leading-[105.778px]"
                       style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
                     >
-                      <span
-                        className="inline-block relative text-right uppercase"
-                        style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                      >
-                        TRACK
-                      </span>
+                      {renderOnOffLine("TRACK")}
                     </h2>
                     <div className="absolute text-right w-[283.399px] h-[215.556px] top-[0%] right-[-17.7778px] bottom-[0%] z-[10]">
                       <div className="table text-right content-['']" style={{ gridArea: '1 / 1 / 2 / 2' }}></div>
@@ -56,20 +97,21 @@ export default function OnOffTrackSection() {
                         className="inline-block relative text-right"
                         style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
                       >
-                        Most recent <strong className="font-bold text-right" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>results</strong>, career stats
+                        {renderOnOffLine(<>Most recent <strong className="font-bold text-right" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>results</strong>, career stats</>)}
                       </span>
+                      <br />
                       <span
                         className="inline-block relative text-right"
                         style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
                       >
-                        and photos from trackside.
+                        {renderOnOffLine("and photos from trackside.")}
                       </span>
                     </p>
                   </div>
                   <div className="text-right">
                     <a
                       href="https://landonorris.com/on-track"
-                      className="items-center aspect-square border flex justify-center max-w-full text-right w-[66.6667px] h-[66.6667px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
+                      className="items-center aspect-square border flex justify-center max-w-full text-right w-[66.6667px] h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
                     >
                       <div className="items-center flex justify-center text-right gap-[11.1111px]">
                         <div className="items-center aspect-square flex justify-center relative text-right w-[21.3333px]">
@@ -96,24 +138,14 @@ export default function OnOffTrackSection() {
                       className="font-bold text-left uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px]"
                       style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}
                     >
-                      <span
-                        className="inline-block relative text-left uppercase"
-                        style={{ clipPath: 'inset(0px 0px 0px 0%)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                      >
-                        OFF
-                      </span>
+                      {renderOnOffLine("OFF")}
                     </h2>
                     <h2
                       aria-label="TRACK"
                       className="font-bold text-left uppercase whitespace-pre-line text-[124.444px] tracking-[-4.44444px] leading-[105.778px]"
                       style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
                     >
-                      <span
-                        className="inline-block relative text-left uppercase"
-                        style={{ clipPath: 'inset(0px 0px 0px 0%)', fontVariationSettings: '"wdth" 93, "wght" 750', textDecoration: 'none' }}
-                      >
-                        TRACK
-                      </span>
+                      {renderOnOffLine("TRACK")}
                     </h2>
                   </div>
                   <div className="items-start flex flex-col justify-start text-left w-[373.333px] mt-[22.2222px]">
@@ -126,20 +158,21 @@ export default function OnOffTrackSection() {
                         className="inline-block relative text-left"
                         style={{ clipPath: 'inset(0px 0px 0px 0%)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
                       >
-                        <strong className="font-bold text-left" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>Campaigns</strong>, shoots and other such
+                        {renderOnOffLine(<><strong className="font-bold text-left" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>Campaigns</strong>, shoots and other such</>)}
                       </span>
+                      <br />
                       <span
                         className="inline-block relative text-left"
                         style={{ clipPath: 'inset(0px 0px 0px 0%)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
                       >
-                        promotional materials for fans
+                        {renderOnOffLine("promotional materials for fans")}
                       </span>
                     </p>
                   </div>
                   <div className="text-left">
                     <a
                       href="https://landonorris.com/off-track"
-                      className="items-center aspect-square border flex justify-center max-w-full text-left w-[66.6667px] h-[66.6667px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
+                      className="items-center aspect-square border flex justify-center max-w-full text-left w-[66.6667px] h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
                     >
                       <div className="items-center flex justify-center text-left gap-[11.1111px]">
                         <div className="items-center aspect-square flex justify-center relative text-left w-[21.3333px]">
@@ -182,7 +215,7 @@ export default function OnOffTrackSection() {
         <div className="items-start flex justify-center overflow-clip relative min-h-[855px]">
           <img
             alt="Lando lifting helmet up"
-            src="/orange.webp"
+            src="/16.jpg"
             className="block max-w-full object-cover overflow-clip absolute align-middle w-full h-[1026px] translate-y-[-171px] scale-[1.1_1.1]"
           />
         </div>

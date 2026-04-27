@@ -11,10 +11,10 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { label: 'Tiktok', href: 'https://www.tiktok.com/@landonorris' },
-    { label: 'Instagram', href: 'https://www.instagram.com/lando' },
-    { label: 'Youtube', href: 'https://www.youtube.com/@LandoNorris' },
-    { label: 'Twitch', href: 'https://www.twitch.tv/landonorris' },
+    { label: 'Tiktok', href: 'https://www.tiktok.com/@orange97_' },
+    { label: 'Instagram', href: 'https://www.instagram.com/orange.97_/?hl=vi' },
+    { label: 'Youtube', href: 'https://www.youtube.com/watch?v=EmLfHg1SbnI&list=RDEmLfHg1SbnI&start_radio=1' },
+    { label: 'Facebook', href: 'https://www.facebook.com/orangeofficial97?locale=vi_VN' },
   ];
 
   return (
