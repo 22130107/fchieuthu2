@@ -98,7 +98,7 @@ export default function SocialMediaSection() {
               {socialImages.map((image, idx) => (
                 <div
                   key={idx}
-                  className={`overflow-clip absolute text-center w-[355.556px] h-[622.222px] ${image.transform} ${image.scale} ${image.zIndex} shrink-[0] rounded-[3.684725rem] transition-all duration-500 ease-out hover:scale-125 hover:z-[50] cursor-pointer hover:shadow-2xl group-hover:blur-[2px] hover:!blur-0 group-hover:brightness-75 hover:!brightness-100`}
+                  className={`overflow-clip absolute text-center w-[355.556px] h-[622.222px] ${image.transform} ${image.scale} ${image.zIndex} shrink-[0] rounded-[3.684725rem] transition-all duration-500 ease-out cursor-pointer hover:scale-125 hover:z-[50] hover:shadow-2xl [.group:hover_&]:blur-[2px] hover:!blur-none`}
                 >
                   <div className="size-full overflow-hidden absolute text-center left-0 top-0 right-[0%] bottom-[0%] bg-black">
                     <img
@@ -113,12 +113,12 @@ export default function SocialMediaSection() {
 
             <div className="items-center justify-start text-center mt-[66.6667px]">
               <div
-                aria-label="Follow Lando on social media"
+                aria-label="Follow Orange on social media"
                 className="text-center whitespace-pre-line text-[35.5556px] tracking-[0.888889px] leading-[36.9778px]"
                 style={{ fontFamily: 'Brier, Arial, sans-serif' }}
               >
                 <span className="inline-block relative text-center" style={{ clipPath: 'inset(0px 0% 0px 0px)', textDecoration: 'none' }}>
-                  Follow Lando on social media
+                  Follow Orange on social media
                 </span>
               </div>
             </div>

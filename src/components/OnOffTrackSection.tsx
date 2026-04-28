@@ -40,6 +40,31 @@ export default function OnOffTrackSection() {
             }, ">");
         });
       }
+
+      // Animate side images
+      gsap.from('.left-image', {
+        scrollTrigger: {
+          trigger: '.left-image',
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+      });
+
+      gsap.from('.right-image', {
+        scrollTrigger: {
+          trigger: '.right-image',
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -193,14 +218,14 @@ export default function OnOffTrackSection() {
               </div>
             </div>
             <div className="absolute left-[0%] top-[0%] right-[0%] bottom-[0%] z-[0]">
-              <div className="items-end flex justify-end absolute h-full left-[-5%] bottom-[0%]">
+              <div className="left-image items-end flex justify-end absolute h-full left-[-8%] bottom-[0%]">
                 <img
                   alt="Lando Norris wearing a lime helmet, side profile"
                   src="/bgr.png"
                   className="block h-[85%] w-auto object-contain overflow-clip align-bottom"
                 />
               </div>
-              <div className="items-end flex justify-start absolute h-full right-[-5%] bottom-[0%]">
+              <div className="right-image items-end flex justify-start absolute h-full right-[-5%] bottom-[0%]">
                 <img
                   alt="Lando Norris wearing a fleece side profile"
                   src="/bgr1.png"

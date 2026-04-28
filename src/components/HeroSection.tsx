@@ -539,24 +539,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Content Overlay */}
-        <section className="absolute inset-0 z-30 w-full h-full flex items-end justify-center py-20 pointer-events-none">
-          <div className="flex overflow-clip text-center gap-[11.1111px]">
-            <div
-              className="text-center uppercase text-[11.1111px] leading-[11.1111px] text-white"
-              style={{ fontVariationSettings: '"wdth" 100, "wght" 700' }}
-            >
-              {'Message from lando'.split('').map((letter, i) => (
-                <span
-                  key={i}
-                  className="letter inline-block"
-                >
-                  {letter === ' ' ? '\u00A0' : letter}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+
       </div>
     </div>
   );

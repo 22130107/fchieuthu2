@@ -18,16 +18,16 @@ export default function Footer() {
   ];
 
   return (
-    <section className="relative bg-transparent text-[rgb(40,_44,_32)] z-[0]">
+    <section className="relative bg-transparent text-[rgb(17,_17,_18)] z-[0]">
       <div className="h-[248.889px]"></div>
-      <div className="ml-auto mr-auto relative w-full p-0 z-[5]">
+      <div className="ml-auto mr-auto relative w-full px-6 py-6 z-[5]">
         <div className="relative">
-          <div className="relative w-full aspect-[1688_/_896] bg-[rgb(40,_44,_32)] text-[rgb(244,_244,_237)]">
+          <div className="relative w-full aspect-[1688_/_896] bg-gradient-to-br from-[#FFE5EC] to-[#FFF0F5] text-[rgb(17,_17,_18)] rounded-[2rem] overflow-hidden border-4 border-[#FFB7C5] shadow-2xl">
             <div className="flex flex-col h-full">
               <div className="flex justify-between mt-auto relative w-full mb-[248.889px] pt-0 px-8">
                 {/* Pages Column */}
                 <div className="items-center flex flex-col justify-start">
-                  <div className="flex overflow-clip text-[rgb(180,_184,_165)] gap-[11.1111px]">
+                  <div className="flex overflow-clip text-[rgb(80,_80,_80)] gap-[11.1111px]">
                     <div className="uppercase text-[11.1111px] leading-[11.1111px]" style={{ fontVariationSettings: '"wdth" 100, "wght" 700' }}>
                       pages
                     </div>
@@ -39,17 +39,17 @@ export default function Footer() {
                           <div
                             aria-label={link.label}
                             className="font-extrabold uppercase whitespace-pre-line text-[33.3333px] leading-[33.3333px]"
-                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                           >
                             <span
                               className="inline-block relative uppercase"
-                              style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                              style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                             >
                               {link.label.split('').map((letter, i) => (
                                 <span
                                   key={i}
                                   className="inline-block uppercase"
-                                  style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                                  style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                                 >
                                   {letter}
                                 </span>
@@ -60,22 +60,22 @@ export default function Footer() {
                       </a>
                     ))}
                   </div>
-                  <a href={CONTACT_HREF} className="block max-w-full text-[rgb(210,_255,_0)]">
+                  <a href={CONTACT_HREF} className="block max-w-full text-[#FFB7C5]">
                     <div style={{ clipPath: 'polygon(0px -2%, 0px 94%, 100% 94%, 100% -2%)' }}>
                       <div
                         aria-label="Contact"
                         className="font-extrabold uppercase whitespace-pre-line text-[22.2222px] leading-[22.2222px]"
-                        style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(210, 255, 0) 0px 22.2222px 0px' }}
+                        style={{ fontVariationSettings: '"wdth" 86', textShadow: '#FFB7C5 0px 22.2222px 0px' }}
                       >
                         <span
                           className="inline-block relative uppercase"
-                          style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(210, 255, 0) 0px 22.2222px 0px' }}
+                          style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: '#FFB7C5 0px 22.2222px 0px' }}
                         >
                           {['C', 'o', 'n', 't', 'a', 'c', 't'].map((letter, i) => (
                             <span
                               key={i}
                               className="inline-block uppercase"
-                              style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(210, 255, 0) 0px 22.2222px 0px' }}
+                              style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: '#FFB7C5 0px 22.2222px 0px' }}
                             >
                               {letter}
                             </span>
@@ -88,7 +88,7 @@ export default function Footer() {
 
                 {/* Follow On Column */}
                 <div className="items-center flex flex-col justify-start">
-                  <div className="flex overflow-clip text-[rgb(180,_184,_165)] gap-[11.1111px]">
+                  <div className="flex overflow-clip text-[rgb(80,_80,_80)] gap-[11.1111px]">
                     <div className="uppercase text-[11.1111px] leading-[11.1111px]" style={{ fontVariationSettings: '"wdth" 100, "wght" 700' }}>
                       Follow On
                     </div>
@@ -100,17 +100,17 @@ export default function Footer() {
                           <div
                             aria-label={link.label}
                             className="font-extrabold uppercase whitespace-pre-line text-[33.3333px] leading-[33.3333px]"
-                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                           >
                             <span
                               className="inline-block relative uppercase"
-                              style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                              style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                             >
                               {link.label.split('').map((letter, i) => (
                                 <span
                                   key={i}
                                   className="inline-block uppercase"
-                                  style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(244, 244, 237) 0px 33.3333px 0px' }}
+                                  style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(17, 17, 18) 0px 33.3333px 0px' }}
                                 >
                                   {letter}
                                 </span>
@@ -127,18 +127,6 @@ export default function Footer() {
               {/* Center Content */}
               <div className="items-start flex justify-center absolute text-center left-[0%] top-[213.333px] right-[0%]">
                 <div className="items-center flex flex-col justify-start ml-auto mr-auto relative text-center w-[853.333px]">
-                  <div className="absolute text-center w-[232.222px] h-[151.111px] top-[-120.889px] z-[5]">
-                    <div className="size-full text-center">
-                      <div className="table text-center content-['']" style={{ gridArea: '1 / 1 / 2 / 2' }}></div>
-                      <img
-                        src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F3002f78250a5be9bf11093fa50aa7ff0e9f2fbcc.png?generation=1776330606923276&alt=media"
-                        className="inline-block size-full overflow-clip text-center aspect-[auto_232_/_151]"
-                        style={{ textDecoration: 'none' }}
-                        alt="Logo"
-                      />
-                      <div className="table text-center content-['']" style={{ gridArea: '1 / 1 / 2 / 2' }}></div>
-                    </div>
-                  </div>
                   <h2
                     aria-label="Always bringing the fight."
                     className="font-bold text-center uppercase whitespace-pre-line text-[93.3333px] tracking-[-0.0625px] leading-[79.8933px]"
@@ -150,7 +138,7 @@ export default function Footer() {
                     >
                       Always{' '}
                       <span
-                        className="text-center uppercase text-[rgb(178,_199,_58)] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
+                        className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
                         style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}
                       >
                         bringing
@@ -162,7 +150,7 @@ export default function Footer() {
                     >
                       the{' '}
                       <span
-                        className="text-center uppercase text-[rgb(178,_199,_58)] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
+                        className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
                         style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}
                       >
                         fight
@@ -176,6 +164,18 @@ export default function Footer() {
               {/* Social Media Marquee */}
               <SocialMediaMarquee />
 
+              {/* Running Text Behind Image */}
+              <div className="absolute left-0 right-0 bottom-[80px] h-[200px] z-[3] overflow-hidden pointer-events-none flex items-center">
+                <div className="flex whitespace-nowrap animate-marquee-rtl">
+                  <span className="inline-block px-8 text-[160px] font-black uppercase tracking-tighter leading-[1]" style={{ WebkitTextStroke: '3px #FFB7C5', color: 'rgb(244, 244, 237)' }}>
+                    ORANGE • FANCLUB • ORANGE • FANCLUB • ORANGE • FANCLUB • ORANGE • FANCLUB • 
+                  </span>
+                  <span className="inline-block px-8 text-[160px] font-black uppercase tracking-tighter leading-[1]" style={{ WebkitTextStroke: '3px #FFB7C5', color: 'rgb(244, 244, 237)' }}>
+                    ORANGE • FANCLUB • ORANGE • FANCLUB • ORANGE • FANCLUB • ORANGE • FANCLUB • 
+                  </span>
+                </div>
+              </div>
+
               {/* Bottom Image */}
               <div className="items-end flex justify-center pointer-events-none absolute left-[0%] right-[0%] bottom-[0%] z-[5]">
                 <div className="items-end flex justify-center pointer-events-none relative">
@@ -187,20 +187,20 @@ export default function Footer() {
                   <div className="absolute bottom-[31.1111px]">
                     <a
                       href="mailto:business@landonorris.com"
-                      className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[rgb(210,_255,_0)] border-[rgb(210,_255,_0)] text-[rgb(40,_44,_32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
+                      className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[#FFB7C5] border-[#FFB7C5] text-[rgb(17,_17,_18)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]"
                     >
                       <div className="items-center flex justify-center gap-[11.1111px]">
                         <div className="overflow-clip">
                           <div
                             aria-label="business enquiries"
                             className="font-extrabold uppercase whitespace-pre-line text-[17.7778px] leading-[17.7778px]"
-                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(40, 44, 32) 0px 17.7778px 0px' }}
+                            style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(17, 17, 18) 0px 17.7778px 0px' }}
                           >
                             {['b', 'u', 's', 'i', 'n', 'e', 's', 's', ' ', 'e', 'n', 'q', 'u', 'i', 'r', 'i', 'e', 's'].map((letter, i) => (
                               <span
                                 key={i}
                                 className="inline-block uppercase"
-                                style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(40, 44, 32) 0px 17.7778px 0px' }}
+                                style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(17, 17, 18) 0px 17.7778px 0px' }}
                               >
                                 {letter}
                               </span>

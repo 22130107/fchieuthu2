@@ -55,25 +55,7 @@ export default function AboutSection() {
   return (
     <section ref={containerRef} className="bg-[rgba(0,0,0,0.75)] backdrop-blur-md relative border-t-0">
       <div className="ml-auto mr-auto w-full pt-0 pb-0 px-0">
-        <div className="items-center flex flex-col justify-start ml-auto mr-auto text-center text-[rgb(221,_225,_210)] gap-[66.6667px] w-full pt-[106.667px] pr-0 pb-[213.333px] pl-0">
-          <div className="flex flex-col relative text-center gap-[22.2222px]">
-            <div className="relative text-center">
-              <div className="flex ml-auto mr-auto relative text-center w-[107.778px] h-[56.6667px] aspect-[6.0625_/_3.1875]">
-                <img
-                  src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F73b32b0c3eb86f4fc846d9ac6037f8303f1ef76a.png?generation=1776330603766812&alt=media"
-                  className="size-full overflow-clip text-center aspect-[auto_107_/_56]"
-                  alt="McLaren logo"
-                />
-              </div>
-            </div>
-            <div
-              className="text-center uppercase whitespace-pre-line text-[11.1111px] leading-[11.1111px]"
-              style={{ fontVariationSettings: '"wdth" 100, "wght" 700' }}
-            >
-              {renderAboutLine("mclaren f1 since 2019")}
-            </div>
-          </div>
-          
+        <div className="items-center flex flex-col justify-start ml-auto mr-auto text-center text-[rgb(221,_225,_210)] w-full pt-[60px] pr-0 pb-[120px] pl-0">
           <div
             className="text-center uppercase flex flex-col items-center whitespace-pre-line text-[90px] tracking-[-1px] leading-[85px]"
             style={{ fontVariationSettings: '"wdth" 93, "wght" 660' }}

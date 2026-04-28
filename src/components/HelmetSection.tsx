@@ -1,8 +1,31 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ImageWithHover = ({ defaultImg, hoverImg, alt }: { defaultImg: string; hoverImg: string; alt: string }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div 
+      className="relative aspect-square"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <img
+        src={defaultImg}
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${isHovered ? 'opacity-0' : 'opacity-100'}`}
+        alt={alt}
+      />
+      <img
+        src={hoverImg}
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+        alt={alt}
+      />
+    </div>
+  );
+};
 
 export default function HelmetSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -95,22 +118,21 @@ export default function HelmetSection() {
           <div role="list" className="grid-cols-4 grid grid-rows-[auto] gap-[22.2222px] auto-cols-[1fr]">
             {Array.from({ length: 12 }, (_, i) => {
               const imageNumber = i + 12; // 12 đến 23
+              const hoverImageNumber = i + 1; // 1 đến 12 cho hover
               const row = Math.floor(i / 4) + 1;
               const col = (i % 4) + 1;
               return (
                 <div 
                   key={imageNumber} 
                   role="listitem" 
-                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[rgb(210,255,0)] transition-colors" 
+                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[#FFB7C5] transition-colors duration-300" 
                   style={{ gridArea: `${row} / ${col} / ${row + 1} / ${col + 1}` }}
                 >
-                  <div className="relative aspect-square">
-                    <img
-                      src={`/${imageNumber}.jpg`}
-                      className="w-full h-full object-cover"
-                      alt={`Image ${imageNumber}`}
-                    />
-                  </div>
+                  <ImageWithHover 
+                    defaultImg={`/${imageNumber}.jpg`}
+                    hoverImg={`/${hoverImageNumber}.jpg`}
+                    alt={`Helmet ${imageNumber}`}
+                  />
                 </div>
               );
             })}

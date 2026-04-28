@@ -10,6 +10,19 @@ export default function WorldDriversChampion() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      // Fade in the entire section smoothly
+      gsap.from(containerRef.current, {
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        },
+        opacity: 0,
+        y: 50,
+        duration: 1.2,
+        ease: 'power3.out',
+      });
+
       const textContainer = containerRef.current?.querySelector('.items-start.flex.flex-col');
       const lineWrappers = gsap.utils.toArray('.champion-line-wrapper');
       

@@ -1,6 +1,54 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function PartnersMarquee() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      // Fade in animation for titles and text
+      gsap.from('.partner-title', {
+        scrollTrigger: {
+          trigger: '.partner-title',
+          start: 'top 80%',
+        },
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: 'power3.out',
+      });
+
+      gsap.from('.partner-text', {
+        scrollTrigger: {
+          trigger: '.partner-text',
+          start: 'top 80%',
+        },
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        delay: 0.3,
+        ease: 'power3.out',
+      });
+
+      // Marquee animation for logos
+      if (marqueeRef.current) {
+        const marqueeWidth = marqueeRef.current.scrollWidth / 4;
+        gsap.to(marqueeRef.current, {
+          x: -marqueeWidth,
+          duration: 30,
+          ease: 'none',
+          repeat: -1,
+        });
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
   const partnerLogos = [
     'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F7c1d21b3cdbccc19eaaa8158e795f704993ff242.svg?generation=1776330606459837&alt=media',
     'https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F521eb38f9e2a6ee3f491d8f9f03f66ada1ef0950.svg?generation=1776330606528081&alt=media',
@@ -28,14 +76,14 @@ export default function PartnersMarquee() {
   );
 
   return (
-    <section className="relative text-[rgb(40,_44,_32)]">
+    <section ref={containerRef} className="relative text-[rgb(40,_44,_32)]">
       <div className="ml-auto mr-auto relative w-full max-w-[1920px] pt-0 pr-[22.2222px] pb-0 pl-[22.2222px] z-[5]">
         <div className="h-[355.556px]"></div>
         <div className="grid w-full grid-rows-[auto] gap-[normal_22.2222px] auto-cols-[1fr]" style={{ gridTemplateColumns: '23.55% 23.55% 23.55% 23.55%' }}>
           <div className="items-start flex flex-col justify-start" style={{ gridArea: '1 / 1 / 2 / 3' }}>
             <h2
               aria-label="partners"
-              className="font-bold uppercase whitespace-pre-line text-[80px] tracking-[-2.22222px] leading-[70.88px]"
+              className="partner-title font-bold uppercase whitespace-pre-line text-[80px] tracking-[-2.22222px] leading-[70.88px]"
               style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
             >
               <span
@@ -47,7 +95,7 @@ export default function PartnersMarquee() {
             </h2>
             <h2
               aria-label="&campaigns"
-              className="font-bold uppercase whitespace-pre-line text-[80px] tracking-[-2.22222px] leading-[70.88px]"
+              className="partner-title font-bold uppercase whitespace-pre-line text-[80px] tracking-[-2.22222px] leading-[70.88px]"
               style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
             >
               <span
@@ -66,15 +114,15 @@ export default function PartnersMarquee() {
           <div className="flex gap-[44.4444px]" style={{ gridArea: '1 / 3 / 2 / 5' }}>
             <div className="items-start flex flex-col justify-start gap-[22.2222px] max-w-[444.444px]">
               <p
-                aria-label="Lando is proud to collaborate with a range of partners, who share his passion for performance across a range of industries."
-                className="whitespace-pre-line text-[22.2222px] tracking-[-0.222222px] leading-[27.7778px]"
+                aria-label="Orange is proud to collaborate with a range of partners, who share his passion for performance across a range of industries."
+                className="partner-text whitespace-pre-line text-[22.2222px] tracking-[-0.222222px] leading-[27.7778px]"
                 style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}
               >
                 <span
                   className="inline-block relative"
                   style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 100, "wght" 500', textDecoration: 'none' }}
                 >
-                  Lando is proud to collaborate with a range
+                  Orange is proud to collaborate with a range
                 </span>
                 <span
                   className="inline-block relative"
@@ -95,7 +143,7 @@ export default function PartnersMarquee() {
         <div className="h-[142.222px]"></div>
         <div className="overflow-clip relative w-screen left-[-22.2222px] max-w-[1920px]">
           <div className="overflow-hidden relative w-screen">
-            <div className="flex relative w-[120%] ml-[-10%] translate-x-48">
+            <div ref={marqueeRef} className="flex relative w-[120%] ml-[-10%]">
               <div className="flex relative translate-x-[-82.71%] shrink-[0]">
                 <LogoRow />
               </div>
