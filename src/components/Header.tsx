@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -11,7 +12,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
   return (
     <div className="items-center flex justify-between pointer-events-none fixed left-[0%] top-[0%] right-[0%] z-[120]">
       <div className="items-center flex justify-between pointer-events-none relative w-full left-[0%] top-[0%] right-[0%] p-[22.2222px] z-[50]">
-        <a href="/" className="block max-w-full origin-[0px_0px]">
+        <Link to="/" className="block max-w-full origin-[0px_0px]">
           <div className="h-[66.6667px] flex items-center">
             <span
               className="font-extrabold uppercase tracking-[-0.04em] text-[32px] leading-none text-[rgb(17,_17,_18)]"
@@ -20,7 +21,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
               {BRAND_NAME}
             </span>
           </div>
-        </a>
+        </Link>
         <div className="items-start flex justify-start origin-[100%_0px] gap-[11.1111px]">
           <a
             href={CONTACT_HREF}
@@ -79,8 +80,8 @@ export default function Header({ onMenuClick }: HeaderProps) {
           </button>
         </div>
         <div className="items-center flex h-full justify-center pointer-events-none absolute left-[0%] top-[0%] right-[0%] z-[1]">
-          <a
-            href="/"
+          <Link
+            to="/"
             className="items-center flex justify-center max-w-full text-[rgb(84,_87,_76)] gap-[22.2222px]"
           >
             <div className="w-[48.8889px] h-[48.8889px] text-[rgb(75,_78,_67)] rounded-full border border-[rgba(75,78,67,0.35)] flex items-center justify-center">
@@ -91,7 +92,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 HTH
               </span>
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router';
 import gsap from 'gsap';
 import MovingBackground from './MovingBackground';
 
@@ -24,10 +25,10 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
   ];
 
   const navLinks = [
-    { label: 'Home', href: 'https://landonorris.com/', highlight: true },
-    { label: 'On Track', href: 'https://landonorris.com/on-track' },
-    { label: 'Off Track', href: 'https://landonorris.com/off-track' },
-    { label: 'Calendar', href: 'https://landonorris.com/calendar' },
+    { label: 'Home', href: '/', highlight: true },
+    { label: 'On Track', href: '/on-track' },
+    { label: 'Off Track', href: '/off-track' },
+    { label: 'Calendar', href: '/calendar' },
   ];
 
   const socialLinks = [
@@ -133,9 +134,10 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
         <div className="flex flex-col items-end justify-center flex-1 text-right gap-12">
           <div className="flex flex-col gap-4">
             {navLinks.map((link, idx) => (
-              <a
+              <Link
                 key={idx}
-                href={link.href}
+                to={link.href}
+                onClick={onClose}
                 className="nav-link-item group relative block overflow-hidden"
               >
                 <span 
@@ -146,7 +148,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
                 >
                   {link.label}
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
 

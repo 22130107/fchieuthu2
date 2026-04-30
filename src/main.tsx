@@ -1,10 +1,47 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
+import Lenis from 'lenis'
 import './index.css'
 import App from './App.tsx'
+import OnTrackPage from './pages/OnTrackPage.tsx'
+
+// Khởi tạo Lenis một lần duy nhất cho toàn app
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  orientation: 'vertical',
+  gestureOrientation: 'vertical',
+  smoothWheel: true,
+  wheelMultiplier: 1,
+  smoothTouch: false,
+  touchMultiplier: 2,
+  infinite: false,
+});
+
+function raf(time: number) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Dùng Lenis scrollTo để scroll mượt về top, không gây giựt
+    lenis.scrollTo(0, { immediate: true });
+  }, [pathname]);
+  return null;
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<App />} />
+        <Route path="/on-track" element={<OnTrackPage />} />
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 )

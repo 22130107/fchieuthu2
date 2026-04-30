@@ -106,6 +106,20 @@ export default function PhotoGallery() {
           scrub: 1,
           pin: true,
           invalidateOnRefresh: true,
+          onLeave: () => {
+            // Ẩn hẳn overlay khi scroll qua hết section
+            const overlay = containerRef.current?.querySelector('.overlay-backdrop') as HTMLElement;
+            if (overlay) {
+              overlay.style.display = 'none';
+            }
+          },
+          onEnterBack: () => {
+            // Hiện lại khi scroll ngược về
+            const overlay = containerRef.current?.querySelector('.overlay-backdrop') as HTMLElement;
+            if (overlay) {
+              overlay.style.display = '';
+            }
+          },
         },
       });
 
@@ -118,12 +132,12 @@ export default function PhotoGallery() {
         }
       );
 
-      // Animate overlay to fade out
+      // Animate overlay to fade out — hoàn toàn trong suốt ở 80% timeline
       tl.to('.overlay-backdrop', {
         opacity: 0,
         backdropFilter: 'blur(0px)',
         ease: 'none',
-      }, 0); // Start at the beginning of the timeline
+      }, '<'); // chạy song song từ đầu, kết thúc cùng lúc với track
 
       // Animate all text elements to black - use ScrollTrigger progress
       const textColorTween = tl.to('.reveal-text', {
