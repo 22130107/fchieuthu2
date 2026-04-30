@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface SeasonData {
   year: string;
@@ -39,12 +39,37 @@ export function F1DriverProfile({
     { year: "2019", finish: "11", suffix: "th", podiums: 0 },
   ]
 }: F1DriverProfileProps) {
+  const DESIGN_WIDTH = 2400;
+  // Chiều cao thiết kế tính từ các phần tử:
+  // spacer đầu (213.333) + big number (1722.67) + spacer giữa (142.222)
+  // + grid dưới: cột phải cao nhất ~1247px (stats + seasons + button)
+  // + padding dưới (88.889)
+  const DESIGN_HEIGHT = 3414;
+
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const update = () => {
+      if (wrapperRef.current) {
+        setScale(wrapperRef.current.offsetWidth / DESIGN_WIDTH);
+      }
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  const scaledHeight = DESIGN_HEIGHT * scale;
+
   const [mainNumber, secondNumber] = title.split(' ')[0].split('');
   const averageParts = averageFinish.split('.');
 
   return (
-    <section className="h-fit text-[rgb(244,_244,_237)] text-[14px] leading-[20px]" style={{"fontFamily":"\"Mona Sans Variable\", Arial, sans-serif","textDecoration":"none","width":"2400px","transform":"scale(1)","margin":"auto"}}>
-      <div className="ml-auto mr-auto w-full max-w-[1920px] pt-0 pr-[22.2222px] pb-0 pl-[22.2222px]">
+    <div ref={wrapperRef} style={{ width: '100%', height: `${scaledHeight}px`, overflow: 'hidden', position: 'relative' }}>
+      <div style={{ width: `${DESIGN_WIDTH}px`, transformOrigin: 'top left', transform: `scale(${scale})`, position: 'absolute', top: 0, left: 0 }}>
+        <section className="h-fit text-[rgb(244,_244,_237)] text-[14px] leading-[20px]" style={{"fontFamily":"\"Mona Sans Variable\", Arial, sans-serif","textDecoration":"none"}}>
+          <div className="ml-auto mr-auto w-full max-w-[1920px] pt-0 pr-[22.2222px] pb-[88.8889px] pl-[22.2222px]">
         <div className="h-[213.333px]"></div>
         <div className="grid-cols-2 items-end grid justify-start relative grid-rows-[auto] gap-[0px] auto-cols-[1fr]">
           <div style={{"gridArea":"1 / 1 / 2 / 2"}}>
@@ -215,7 +240,9 @@ export function F1DriverProfile({
             </div>
           </div>
         </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }

@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import NavigationMenu from '../components/NavigationMenu';
-import MovingBackground from '../components/MovingBackground';
 import PhotoGallery from '../components/PhotoGallery';
 import SocialMediaSection from '../components/SocialMediaSection';
 import SmoothScroll from '../components/SmoothScroll';
 import { DriverProfile } from '../components/ontrack/DriverProfile';
+import { F1DriverProfile } from '../components/ontrack/F1DriverProfile';
 import AboutSection from '../components/AboutSection';
 
 export default function OnTrackPage() {
@@ -88,6 +88,11 @@ fight to every grand prix.`}
                     locationImage: "https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2Ff9cd567cee35ab46047ac945fb0a7b023e879711.webp?generation=1777457489547999&alt=media",
                   }}
                 />
+              </div>
+
+              {/* F1 Career Stats Section */}
+              <div className="bg-black overflow-hidden">
+                <F1DriverProfile />
               </div>
 
               {/* Photo Gallery */}
