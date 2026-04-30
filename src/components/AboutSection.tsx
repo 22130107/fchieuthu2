@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function AboutSection() {
+export default function AboutSection({ darkBg = false }: { darkBg?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -53,7 +53,7 @@ export default function AboutSection() {
   );
 
   return (
-    <section ref={containerRef} className="bg-black backdrop-blur-md relative border-t-0">
+    <section ref={containerRef} className={`${darkBg ? 'bg-black' : 'bg-[rgba(0,0,0,0.75)] backdrop-blur-md'} relative border-t-0`}>
       <div className="ml-auto mr-auto w-full pt-0 pb-0 px-0">
         <div className="items-center flex flex-col justify-start ml-auto mr-auto text-center text-[rgb(221,_225,_210)] w-full pt-[60px] pr-0 pb-[120px] pl-0">
           <div

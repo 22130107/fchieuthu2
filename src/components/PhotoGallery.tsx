@@ -17,7 +17,7 @@ interface QuoteCard {
   signature: string;
 }
 
-export default function PhotoGallery() {
+export default function PhotoGallery({ darkBg = false }: { darkBg?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -91,6 +91,8 @@ export default function PhotoGallery() {
   };
 
   useLayoutEffect(() => {
+    let refreshTimer: ReturnType<typeof setTimeout>;
+
     const ctx = gsap.context(() => {
       if (!trackRef.current || !containerRef.current) return;
 
@@ -105,16 +107,15 @@ export default function PhotoGallery() {
           end: () => `+=${scrollWidth}`,
           scrub: 1,
           pin: true,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
           onLeave: () => {
-            // Ẩn hẳn overlay khi scroll qua hết section
             const overlay = containerRef.current?.querySelector('.overlay-backdrop') as HTMLElement;
             if (overlay) {
               overlay.style.display = 'none';
             }
           },
           onEnterBack: () => {
-            // Hiện lại khi scroll ngược về
             const overlay = containerRef.current?.querySelector('.overlay-backdrop') as HTMLElement;
             if (overlay) {
               overlay.style.display = '';
@@ -133,29 +134,32 @@ export default function PhotoGallery() {
       );
 
       // Animate overlay to fade out — hoàn toàn trong suốt ở 80% timeline
-      tl.to('.overlay-backdrop', {
-        opacity: 0,
-        backdropFilter: 'blur(0px)',
-        ease: 'none',
-      }, '<'); // chạy song song từ đầu, kết thúc cùng lúc với track
+      const overlayEl = containerRef.current?.querySelector('.overlay-backdrop') as HTMLElement;
+      if (overlayEl) {
+        tl.to(overlayEl, {
+          opacity: 0,
+          backdropFilter: 'blur(0px)',
+          ease: 'none',
+        }, '<');
+      }
 
-      // Animate all text elements to black - use ScrollTrigger progress
-      const textColorTween = tl.to('.reveal-text', {
-        color: 'rgb(0, 0, 0)',
-        ease: 'none',
-        onUpdate: function() {
-          // Get the main timeline progress
-          const progress = tl.progress();
-          const r = Math.round(180 - (180 * progress));
-          const g = Math.round(184 - (184 * progress));
-          const b = Math.round(165 - (165 * progress));
-          
-          const elements = document.querySelectorAll('.reveal-text');
-          elements.forEach((el: any) => {
-            el.style.setProperty('color', `rgb(${r}, ${g}, ${b})`, 'important');
-          });
-        }
-      }, 0);
+      // Animate all text elements — scoped vào container này
+      const textEls = containerRef.current?.querySelectorAll('.reveal-text');
+      if (textEls && textEls.length > 0) {
+        tl.to(Array.from(textEls), {
+          color: 'rgb(0, 0, 0)',
+          ease: 'none',
+          onUpdate: function() {
+            const progress = tl.progress();
+            const r = Math.round(180 - (180 * progress));
+            const g = Math.round(184 - (184 * progress));
+            const b = Math.round(165 - (165 * progress));
+            textEls.forEach((el: any) => {
+              el.style.setProperty('color', `rgb(${r}, ${g}, ${b})`, 'important');
+            });
+          }
+        }, 0);
+      }
 
       // Animate text reveals with staggered line-by-line pink block sweep
       const revealElements = gsap.utils.toArray('.reveal-text');
@@ -190,9 +194,16 @@ export default function PhotoGallery() {
             });
         });
       });
+
+      // Refresh sau khi tất cả elements đã render để tính đúng offset
+      // Dùng setTimeout để đợi F1DriverProfile tính xong chiều cao
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 300);
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      clearTimeout(refreshTimer);
+      ctx.revert();
+    };
   }, []);
 
   const renderLines = (lines: string[]) => {
@@ -205,8 +216,8 @@ export default function PhotoGallery() {
   };
 
   return (
-    <section ref={containerRef} className="relative overflow-hidden bg-black">
-      <div className="overlay-backdrop absolute inset-0 bg-black z-0" />
+    <section ref={containerRef} className={`relative overflow-hidden ${darkBg ? 'bg-black' : 'bg-transparent'}`}>
+      <div className={`overlay-backdrop absolute inset-0 z-0 ${darkBg ? 'bg-black' : 'bg-[rgba(0,0,0,0.75)] backdrop-blur-md'}`} />
       <div className="flex h-screen items-center sticky top-0 overflow-hidden">
         <div ref={trackRef} className="flex flex-nowrap items-center gap-[150px] px-[20vw] will-change-transform">
           
