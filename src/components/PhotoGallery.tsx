@@ -205,8 +205,8 @@ export default function PhotoGallery() {
   };
 
   return (
-    <section ref={containerRef} className="relative overflow-hidden">
-      <div className="overlay-backdrop absolute inset-0 bg-[rgba(0,0,0,0.75)] backdrop-blur-md z-0" />
+    <section ref={containerRef} className="relative overflow-hidden bg-black">
+      <div className="overlay-backdrop absolute inset-0 bg-black z-0" />
       <div className="flex h-screen items-center sticky top-0 overflow-hidden">
         <div ref={trackRef} className="flex flex-nowrap items-center gap-[150px] px-[20vw] will-change-transform">
           

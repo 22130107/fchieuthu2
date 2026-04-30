@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <section className="relative bg-transparent text-[rgb(17,_17,_18)] z-[0]">
+    <section className="relative bg-black text-[rgb(244,_244,_237)] z-[0]">
       <div className="h-[248.889px]"></div>
       <div className="ml-auto mr-auto relative w-full px-6 py-6 z-[5]">
         <div className="relative">

@@ -48,15 +48,14 @@ export default function OnTrackPage() {
   return (
     <SmoothScroll>
       <div className="text-black text-[17.7778px] leading-[normal] w-full" style={{ fontFamily: 'sans-serif', textDecoration: 'none' }}>
-        <MovingBackground />
-        <div className="bg-transparent text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
+        <div className="bg-black text-[rgb(244,_244,_237)] text-[14px] leading-[20px] w-full relative" style={{ fontFamily: '"Mona Sans Variable", Arial, sans-serif' }}>
           <Header onMenuClick={() => setIsMenuOpen(true)} />
           {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
           <div className="overflow-clip relative w-full">
             <main>
               {/* Driver Profile Section */}
-              <div className="bg-[rgb(17,17,18)] overflow-hidden">
+              <div className="bg-black overflow-hidden">
                 <DriverProfile
                   driverName="ORANGE"
                   driverNickname="orange 97"

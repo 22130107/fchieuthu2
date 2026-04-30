@@ -54,7 +54,7 @@ export default function SocialMediaSection() {
   ];
 
   return (
-    <section className="relative text-[rgb(17,_17,_18)] z-[5]">
+    <section className="relative text-[rgb(244,_244,_237)] bg-black z-[5]">
       <div className="ml-auto mr-auto w-full pt-0 pb-0">
         <div className="h-[142.222px]"></div>
         <div className="items-center flex justify-center">
