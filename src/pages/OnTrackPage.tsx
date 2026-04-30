@@ -69,11 +69,11 @@ fight to every grand prix.`}
               <PhotoGallery darkBg />
 
               {/* Social Media Section */}
-              <SocialMediaSection />
+              <SocialMediaSection darkBg />
             </main>
           </div>
 
-          <Footer />
+          <Footer darkBg />
         </div>
       </div>
     </SmoothScroll>

@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import './index.css'
 import App from './App.tsx'
 import OnTrackPage from './pages/OnTrackPage.tsx'
+import LetterPage from './pages/LetterPage.tsx'
 
 // Khởi tạo Lenis một lần duy nhất cho toàn app
 const lenis = new Lenis({
@@ -41,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/on-track" element={<OnTrackPage />} />
+        <Route path="/letter" element={<LetterPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

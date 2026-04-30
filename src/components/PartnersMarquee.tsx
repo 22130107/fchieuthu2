@@ -1,8 +1,12 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScaleWrapper from './ScaleWrapper';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const DESIGN_WIDTH = 1440;
+const DESIGN_HEIGHT = 900;
 
 export default function PartnersMarquee() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -76,6 +80,7 @@ export default function PartnersMarquee() {
   );
 
   return (
+    <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
     <section ref={containerRef} className="relative text-[rgb(40,_44,_32)]">
       <div className="ml-auto mr-auto relative w-full max-w-[1920px] pt-0 pr-[22.2222px] pb-0 pl-[22.2222px] z-[5]">
         <div className="h-[355.556px]"></div>
@@ -162,5 +167,6 @@ export default function PartnersMarquee() {
         <div className="h-[328.889px]"></div>
       </div>
     </section>
+    </ScaleWrapper>
   );
 }

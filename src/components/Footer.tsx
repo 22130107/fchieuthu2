@@ -1,7 +1,11 @@
 import React from 'react';
 import SocialMediaMarquee from './SocialMediaMarquee';
+import ScaleWrapper from './ScaleWrapper';
 
-export default function Footer() {
+const DESIGN_WIDTH = 1440;
+const DESIGN_HEIGHT = 1200;
+
+export default function Footer({ darkBg = false }: { darkBg?: boolean }) {
   const CONTACT_HREF = 'mailto:business@landonorris.com';
   const pageLinks = [
     { label: 'Home', href: 'https://landonorris.com/' },
@@ -18,7 +22,8 @@ export default function Footer() {
   ];
 
   return (
-    <section className="relative bg-black text-[rgb(244,_244,_237)] z-[0]">
+    <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
+    <section className={`relative ${darkBg ? 'bg-black' : 'bg-transparent'} text-[rgb(244,_244,_237)] z-[0]`}>
       <div className="h-[248.889px]"></div>
       <div className="ml-auto mr-auto relative w-full px-6 py-6 z-[5]">
         <div className="relative">
@@ -132,27 +137,15 @@ export default function Footer() {
                     className="font-bold text-center uppercase whitespace-pre-line text-[93.3333px] tracking-[-0.0625px] leading-[79.8933px]"
                     style={{ fontVariationSettings: '"wdth" 93, "wght" 660' }}
                   >
-                    <span
-                      className="inline-block relative text-center uppercase"
-                      style={{ clipPath: 'inset(0px 0.1051% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 660', textDecoration: 'none' }}
-                    >
+                    <span className="inline-block relative text-center uppercase" style={{ clipPath: 'inset(0px 0.1051% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 660', textDecoration: 'none' }}>
                       Always{' '}
-                      <span
-                        className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
-                        style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}
-                      >
+                      <span className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]" style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}>
                         bringing
                       </span>
                     </span>
-                    <span
-                      className="inline-block relative text-center uppercase"
-                      style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 660', textDecoration: 'none' }}
-                    >
+                    <span className="inline-block relative text-center uppercase" style={{ clipPath: 'inset(0px 0% 0px 0px)', fontVariationSettings: '"wdth" 93, "wght" 660', textDecoration: 'none' }}>
                       the{' '}
-                      <span
-                        className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]"
-                        style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}
-                      >
+                      <span className="text-center uppercase text-[#FFB7C5] text-[96.6667px] tracking-[-2.22222px] leading-[82.7467px]" style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 660' }}>
                         fight
                       </span>
                       .
@@ -228,5 +221,6 @@ export default function Footer() {
         </div>
       </div>
     </section>
+    </ScaleWrapper>
   );
 }

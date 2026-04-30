@@ -1,8 +1,12 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScaleWrapper from './ScaleWrapper';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const DESIGN_WIDTH = 1440;
+const DESIGN_HEIGHT = 1200;
 
 export default function WorldDriversChampion() {
   const CONTACT_HREF = 'mailto:business@landonorris.com';
@@ -10,19 +14,6 @@ export default function WorldDriversChampion() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Fade in the entire section smoothly
-      gsap.from(containerRef.current, {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 90%',
-          toggleActions: 'play none none none',
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1.2,
-        ease: 'power3.out',
-      });
-
       const textContainer = containerRef.current?.querySelector('.items-start.flex.flex-col');
       const lineWrappers = gsap.utils.toArray('.champion-line-wrapper');
       
@@ -67,7 +58,8 @@ export default function WorldDriversChampion() {
   );
 
   return (
-    <section ref={containerRef} className="relative text-[rgb(40,_44,_32)]">
+    <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
+      <section ref={containerRef} className="relative text-[rgb(40,_44,_32)]">
       <div className="absolute -top-px h-[142.222px] left-[0%] right-[0%] bg-[rgb(17,_17,_18)] z-[0]" style={{ clipPath: 'ellipse(70% 100% at 50% 0%)' }}></div>
       <div className="ml-auto mr-auto relative w-full pt-0 z-[1]">
         <div className="h-[142.222px]"></div>
@@ -199,5 +191,6 @@ export default function WorldDriversChampion() {
         <div className="h-[142.222px]"></div>
       </div>
     </section>
+    </ScaleWrapper>
   );
 }

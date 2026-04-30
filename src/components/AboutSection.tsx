@@ -1,8 +1,12 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScaleWrapper from './ScaleWrapper';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const DESIGN_WIDTH = 1440;
+const DESIGN_HEIGHT = 900;
 
 export default function AboutSection({ darkBg = false }: { darkBg?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,6 +57,7 @@ export default function AboutSection({ darkBg = false }: { darkBg?: boolean }) {
   );
 
   return (
+    <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
     <section ref={containerRef} className={`${darkBg ? 'bg-black' : 'bg-[rgba(0,0,0,0.75)] backdrop-blur-md'} relative border-t-0`}>
       <div className="ml-auto mr-auto w-full pt-0 pb-0 px-0">
         <div className="items-center flex flex-col justify-start ml-auto mr-auto text-center text-[rgb(221,_225,_210)] w-full pt-[60px] pr-0 pb-[120px] pl-0">
@@ -83,5 +88,6 @@ export default function AboutSection({ darkBg = false }: { darkBg?: boolean }) {
         </div>
       </div>
     </section>
+    </ScaleWrapper>
   );
 }

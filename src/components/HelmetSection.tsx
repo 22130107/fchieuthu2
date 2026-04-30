@@ -1,8 +1,12 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScaleWrapper from './ScaleWrapper';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const DESIGN_WIDTH = 1440;
+const DESIGN_HEIGHT = 1100;
 
 const ImageWithHover = ({ defaultImg, hoverImg, alt }: { defaultImg: string; hoverImg: string; alt: string }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -76,7 +80,8 @@ export default function HelmetSection() {
   );
 
   return (
-    <div ref={containerRef} className="bg-[rgb(17,_17,_18)]">
+    <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
+      <div ref={containerRef} className="bg-[rgb(17,_17,_18)]">
       <section className="relative z-[6]">
         <div className="ml-auto mr-auto relative w-full pt-[44.4444px] pb-[22.2222px]">
           <div className="grid w-full grid-rows-[auto] gap-[normal_22.2222px] auto-cols-[1fr]" style={{ gridTemplateColumns: '23.55% 23.55% 23.55% 23.55%' }}>
@@ -117,18 +122,18 @@ export default function HelmetSection() {
           <div className="h-[155.556px]"></div>
           <div role="list" className="grid-cols-4 grid grid-rows-[auto] gap-[22.2222px] auto-cols-[1fr]">
             {Array.from({ length: 12 }, (_, i) => {
-              const imageNumber = i + 12; // 12 đến 23
-              const hoverImageNumber = i + 1; // 1 đến 12 cho hover
+              const imageNumber = i + 12;
+              const hoverImageNumber = i + 1;
               const row = Math.floor(i / 4) + 1;
               const col = (i % 4) + 1;
               return (
-                <div 
-                  key={imageNumber} 
-                  role="listitem" 
-                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[#FFB7C5] transition-colors duration-300" 
+                <div
+                  key={imageNumber}
+                  role="listitem"
+                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[#FFB7C5] transition-colors duration-300"
                   style={{ gridArea: `${row} / ${col} / ${row + 1} / ${col + 1}` }}
                 >
-                  <ImageWithHover 
+                  <ImageWithHover
                     defaultImg={`/${imageNumber}.jpg`}
                     hoverImg={`/${hoverImageNumber}.jpg`}
                     alt={`Helmet ${imageNumber}`}
@@ -139,6 +144,7 @@ export default function HelmetSection() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </ScaleWrapper>
   );
 }

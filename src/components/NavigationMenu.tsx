@@ -119,9 +119,9 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
         ×
       </button>
 
-      <div className="flex w-full max-w-[1400px] items-center justify-between px-10 gap-20">
-        {/* Images Grid */}
-        <div className="grid grid-cols-2 gap-10 h-[80vh] overflow-hidden shrink-0">
+      <div className="flex w-full max-w-[1400px] items-center justify-between px-4 md:px-10 gap-8 md:gap-20">
+        {/* Images Grid — ẩn trên mobile */}
+        <div className="hidden md:grid grid-cols-2 gap-10 h-[80vh] overflow-hidden shrink-0">
           <div className="left-col-images">
             {renderImageColumn(menuImages.slice(0, 6))}
           </div>
@@ -131,8 +131,8 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
         </div>
 
         {/* Links Section */}
-        <div className="flex flex-col items-end justify-center flex-1 text-right gap-12">
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-end justify-center flex-1 text-right gap-8 md:gap-12">
+          <div className="flex flex-col gap-2 md:gap-4">
             {navLinks.map((link, idx) => (
               <Link
                 key={idx}
@@ -141,7 +141,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
                 className="nav-link-item group relative block overflow-hidden"
               >
                 <span 
-                  className={`block text-[80px] leading-tight uppercase font-bold transition-colors ${
+                  className={`block text-[52px] md:text-[80px] leading-tight uppercase font-bold transition-colors ${
                     link.highlight ? 'text-[rgb(210,255,0)]' : 'text-[rgb(221,225,210)] hover:text-[#FFB7C5]'
                   }`}
                   style={{ fontVariationSettings: '"wdth" 93, "wght" 660' }}
@@ -152,13 +152,13 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
             ))}
           </div>
 
-          <div className="flex flex-col items-end gap-6">
+          <div className="flex flex-col items-end gap-4 md:gap-6">
              <img
                 src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F73b32b0c3eb86f4fc846d9ac6037f8303f1ef76a.png?generation=1776330603766812&alt=media"
-                className="h-10 opacity-50"
+                className="h-8 md:h-10 opacity-50"
                 alt="McLaren"
               />
-              <div className="flex gap-6 uppercase text-[14px] font-bold tracking-widest text-[rgb(180,184,165)]">
+              <div className="flex flex-wrap justify-end gap-4 md:gap-6 uppercase text-[12px] md:text-[14px] font-bold tracking-widest text-[rgb(180,184,165)]">
                 {socialLinks.map((link, idx) => (
                   <a key={idx} href={link.href} className="hover:text-white transition-colors">
                     {link.label}
