@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import gsap from 'gsap';
 import MovingBackground from './MovingBackground';
@@ -9,6 +9,8 @@ interface NavigationMenuProps {
 
 export default function NavigationMenu({ onClose }: NavigationMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
 
   const menuImages = [
     { src: '/1.jpg', opacity: '1' },
@@ -25,11 +27,60 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
   ];
 
   const navLinks = [
-    { label: 'Home', href: '/', highlight: true },
-    { label: 'On Track', href: '/on-track' },
-    { label: 'Off Track', href: '/off-track' },
-    { label: 'Calendar', href: '/calendar' },
+    { label: 'Home',  href: '/',    color: '#FFB7C5' },
+    { label: 'About', href: null,   submenu: 'about' },
+    { label: 'Menu',  href: null,   submenu: 'menu' },
   ];
+
+  const submenus: Record<string, { label: string; href: string }[]> = {
+    about: [
+      { label: 'Achievements', href: '/on-track' },
+      { label: 'Schedule',     href: '/#schedule' },
+      { label: 'Gameshow',     href: '/#gameshow' },
+      { label: 'Brand',        href: '/#brand' },
+      { label: 'Fact',         href: '/#fact' },
+    ],
+    menu: [
+      { label: 'Personality Test', href: '/#personality' },
+      { label: 'Music',            href: '/#music' },
+      { label: 'Social',           href: '/#social' },
+      { label: 'English',          href: '/#english' },
+      { label: 'Letter',           href: '/letter' },
+    ],
+  };
+
+  const handleLinkClick = (link: typeof navLinks[0]) => {
+    if (link.submenu) {
+      // Animate out rồi đổi submenu
+      if (linksRef.current) {
+        gsap.to(linksRef.current, {
+          x: -40, opacity: 0, duration: 0.2, ease: 'power2.in',
+          onComplete: () => {
+            setActiveSubmenu(link.submenu!);
+            gsap.fromTo(linksRef.current,
+              { x: 40, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }
+            );
+          }
+        });
+      }
+    }
+  };
+
+  const handleBack = () => {
+    if (linksRef.current) {
+      gsap.to(linksRef.current, {
+        x: 40, opacity: 0, duration: 0.2, ease: 'power2.in',
+        onComplete: () => {
+          setActiveSubmenu(null);
+          gsap.fromTo(linksRef.current,
+            { x: -40, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }
+          );
+        }
+      });
+    }
+  };
 
   const socialLinks = [
     { label: 'tiktok', href: 'https://www.tiktok.com/@orange97_' },
@@ -130,27 +181,70 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
           </div>
         </div>
 
-        {/* Links Section */}
-        <div className="flex flex-col items-end justify-center flex-1 text-right gap-8 md:gap-12">
-          <div className="flex flex-col gap-2 md:gap-4">
-            {navLinks.map((link, idx) => (
-              <Link
-                key={idx}
-                to={link.href}
-                onClick={onClose}
-                className="nav-link-item group relative block overflow-hidden"
-              >
-                <span 
-                  className={`block text-[52px] md:text-[80px] leading-tight uppercase font-bold transition-colors ${
-                    link.highlight ? 'text-[rgb(210,255,0)]' : 'text-[rgb(221,225,210)] hover:text-[#FFB7C5]'
-                  }`}
-                  style={{ fontVariationSettings: '"wdth" 93, "wght" 660' }}
-                >
-                  {link.label}
-                </span>
-              </Link>
-            ))}
-          </div>
+          {/* Links Section */}
+          <div className="flex flex-col items-end justify-center flex-1 text-right gap-8 md:gap-12">
+            <div ref={linksRef} className="flex flex-col gap-2 md:gap-4">
+              {activeSubmenu ? (
+                <>
+                  {/* Back button */}
+                  <button
+                    onClick={handleBack}
+                    className="nav-link-item text-right flex items-center justify-end gap-2 mb-2"
+                  >
+                    <span className="text-[rgb(180,184,165)] text-[18px] md:text-[24px] uppercase tracking-widest font-bold">
+                      ← Back
+                    </span>
+                  </button>
+                  {/* Submenu items */}
+                  {submenus[activeSubmenu].map((item, idx) => (
+                    <Link
+                      key={idx}
+                      to={item.href}
+                      onClick={onClose}
+                      className="nav-link-item group relative block overflow-hidden"
+                    >
+                      <span
+                        className="block text-[40px] md:text-[64px] leading-tight uppercase font-bold transition-colors hover:opacity-80"
+                        style={{ fontVariationSettings: '"wdth" 93, "wght" 660', color: 'rgb(221,225,210)' }}
+                      >
+                        {item.label}
+                      </span>
+                    </Link>
+                  ))}
+                </>
+              ) : (
+                navLinks.map((link, idx) => (
+                  link.href ? (
+                    <Link
+                      key={idx}
+                      to={link.href}
+                      onClick={onClose}
+                      className="nav-link-item group relative block overflow-hidden"
+                    >
+                      <span
+                        className="block text-[52px] md:text-[80px] leading-tight uppercase font-bold transition-colors hover:opacity-80"
+                        style={{ fontVariationSettings: '"wdth" 93, "wght" 660', color: link.color ?? 'rgb(221,225,210)' }}
+                      >
+                        {link.label}
+                      </span>
+                    </Link>
+                  ) : (
+                    <button
+                      key={idx}
+                      onClick={() => handleLinkClick(link)}
+                      className="nav-link-item group relative block overflow-hidden text-right"
+                    >
+                      <span
+                        className="block text-[52px] md:text-[80px] leading-tight uppercase font-bold transition-colors hover:opacity-80"
+                        style={{ fontVariationSettings: '"wdth" 93, "wght" 660', color: link.color ?? 'rgb(221,225,210)' }}
+                      >
+                        {link.label}
+                      </span>
+                    </button>
+                  )
+                ))
+              )}
+            </div>
 
           <div className="flex flex-col items-end gap-4 md:gap-6">
              <img
