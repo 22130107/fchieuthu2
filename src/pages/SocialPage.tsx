@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Header from '../components/home/Header.tsx';
 import NavigationMenu from '../components/home/NavigationMenu.tsx';
 import SmoothScroll from '../components/home/SmoothScroll.tsx';
+import Particles from '../components/home/Particles.tsx';
 
 // ─── Feed Item Data ────────────────────────────────────────────────────────
 const AVATAR = '/orange1.webp';
@@ -197,6 +198,9 @@ export default function SocialPage() {
             backgroundSize: '60px 60px',
           }}
         />
+
+        {/* Floating particles */}
+        <Particles />
 
         <div style={{ position: 'relative', zIndex: 10 }}>
           <Header onMenuClick={() => setIsMenuOpen(true)} />

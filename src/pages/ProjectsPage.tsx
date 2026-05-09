@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Header from '../components/home/Header.tsx';
 import NavigationMenu from '../components/home/NavigationMenu.tsx';
 import SmoothScroll from '../components/home/SmoothScroll.tsx';
+import Particles from '../components/home/Particles.tsx';
 
 // ─── Project Data ─────────────────────────────────────────────────────────────
 interface Project {
@@ -276,6 +277,9 @@ export default function ProjectsPage() {
           }}
         />
 
+        {/* Floating particles */}
+        <Particles />
+
         <div style={{ position: 'relative', zIndex: 10 }}>
           <Header onMenuClick={() => setIsMenuOpen(true)} />
           {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
@@ -464,66 +468,6 @@ export default function ProjectsPage() {
               )}
             </div>
           </main>
-
-          {/* ── Footer ── */}
-          <footer
-            style={{
-              background: 'rgba(15,39,68,0.5)',
-              borderTop: '1px solid rgba(56,189,248,0.08)',
-              padding: '48px',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                maxWidth: 1440,
-                margin: '0 auto',
-                gap: 24,
-              }}
-            >
-              <p
-                style={{
-                  color: ACCENT,
-                  fontWeight: 700,
-                  fontSize: 20,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                }}
-              >
-                The Professional Muse
-              </p>
-
-              <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', justifyContent: 'center' }}>
-                {['Privacy Policy', 'Terms of Service', 'Press Kit', 'Contact'].map((link) => (
-                  <a
-                    key={link}
-                    href="#"
-                    style={{
-                      color: TEXT_MUTED,
-                      fontSize: 14,
-                      textDecoration: 'none',
-                      transition: 'color 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLAnchorElement).style.color = ACCENT;
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLAnchorElement).style.color = TEXT_MUTED;
-                    }}
-                  >
-                    {link}
-                  </a>
-                ))}
-              </div>
-
-              <p style={{ color: 'rgba(125,211,252,0.4)', fontSize: 13 }}>
-                © 2024 The Professional Muse. All rights reserved.
-              </p>
-            </div>
-          </footer>
         </div>
       </div>
     </SmoothScroll>

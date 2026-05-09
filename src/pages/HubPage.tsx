@@ -32,7 +32,7 @@ const HUB_ITEMS: HubItem[] = [
   {
     id: 2, label: 'Spotify', sublabel: 'Music Streaming',
     description: 'Stream studio albums, EPs and singles from across the years.',
-    href: '/fanart',
+    href: '/spotifly',
     imageUrl: '/17.jpg',
     accent: 'rgba(167,139,250,1)', emoji: '🎵',
   },
@@ -44,21 +44,35 @@ const HUB_ITEMS: HubItem[] = [
     accent: 'rgba(251,191,36,1)', emoji: '💬',
   },
   {
-    id: 4, label: 'Letter', sublabel: 'A Personal Note',
+    id: 4, label: 'Fan Art', sublabel: 'Community Gallery',
+    description: 'Explore amazing artworks from the fan community.',
+    href: '/fanart',
+    imageUrl: '/8.jpg',
+    accent: 'rgba(244,114,182,1)', emoji: '🎨',
+  },
+  {
+    id: 5, label: 'Wishes', sublabel: 'From The Heart',
+    description: 'Share your thoughts, messages and wishes with the community.',
+    href: '/wishes',
+    imageUrl: '/orange.jpg',
+    accent: 'rgba(236,72,153,1)', emoji: '💙',
+  },
+  {
+    id: 6, label: 'Letter', sublabel: 'A Personal Note',
     description: 'Heartfelt words from Orange97 to the community.',
     href: '/letter',
     imageUrl: '/orange1.webp',
     accent: 'rgba(52,211,153,1)', emoji: '✉️',
   },
   {
-    id: 5, label: 'Achievements', sublabel: 'On Track',
+    id: 7, label: 'Achievements', sublabel: 'On Track',
     description: 'Racing career milestones, stats and highlights.',
     href: '/on-track',
     imageUrl: '/14.jpg',
     accent: 'rgba(249,115,22,1)', emoji: '🏎️',
   },
   {
-    id: 6, label: 'Music', sublabel: 'Listen Now',
+    id: 8, label: 'Music', sublabel: 'Listen Now',
     description: 'Stream the latest tracks and full albums.',
     href: '/#music',
     imageUrl: '/23.jpg',
@@ -83,10 +97,7 @@ function Particles() {
     canvas.height = H;
 
     const COLORS = [
-      'rgba(56,189,248,',
-      'rgba(167,139,250,',
-      'rgba(251,191,36,',
-      'rgba(52,211,153,',
+      'rgba(56,189,248,',  // Chỉ màu xanh
     ];
 
     interface Dot {
@@ -292,7 +303,7 @@ function HubCard({ item, index }: { item: HubItem; index: number }) {
         style={{
           position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover',
-          filter: `brightness(${hovered ? 0.75 : 0.38}) saturate(${hovered ? 1.3 : 0.9})`,
+          filter: `brightness(${hovered ? 1 : 0.7}) saturate(${hovered ? 1.2 : 1})`,
           transform: hovered ? 'scale(1.09)' : 'scale(1)',
           transition: 'transform 0.8s cubic-bezier(0.23,1,0.32,1), filter 0.5s ease',
         }}
@@ -334,16 +345,6 @@ function HubCard({ item, index }: { item: HubItem; index: number }) {
       }}>
         {/* Top */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <span style={{
-            fontSize: 34, lineHeight: 1,
-            display: 'block',
-            filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.6))',
-            transform: hovered ? 'scale(1.25) rotate(-8deg)' : 'scale(1) rotate(0deg)',
-            transition: 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1)',
-          }}>
-            {item.emoji}
-          </span>
-
           {/* Animated border tag */}
           <span style={{
             padding: '4px 12px', borderRadius: 9999,

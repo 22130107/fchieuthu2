@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Header from '../components/home/Header.tsx';
-import Footer from '../components/home/Footer.tsx';
 import NavigationMenu from '../components/home/NavigationMenu.tsx';
 import PhotoGallery from '../components/home/PhotoGallery.tsx';
 import SocialMediaSection from '../components/home/SocialMediaSection.tsx';
@@ -72,8 +71,6 @@ fight to every grand prix.`}
               <SocialMediaSection darkBg />
             </main>
           </div>
-
-          <Footer darkBg />
         </div>
       </div>
     </SmoothScroll>
