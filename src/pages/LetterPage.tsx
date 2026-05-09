@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import Header from '../components/Header';
-import NavigationMenu from '../components/NavigationMenu';
-import SmoothScroll from '../components/SmoothScroll';
+import Header from '../components/home/Header.tsx';
+import NavigationMenu from '../components/home/NavigationMenu.tsx';
+import SmoothScroll from '../components/home/SmoothScroll.tsx';
 import { FlipCard } from '../components/ontrack/FlipCard';
 
 // ─── Falling roses canvas ──────────────────────────────────────────────────

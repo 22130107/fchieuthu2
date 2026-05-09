@@ -6,6 +6,10 @@ import './index.css'
 import App from './App.tsx'
 import OnTrackPage from './pages/OnTrackPage.tsx'
 import LetterPage from './pages/LetterPage.tsx'
+import SocialPage from './pages/SocialPage.tsx'
+import ProjectsPage from './pages/ProjectsPage.tsx'
+import FanArtPage from './pages/FanArtPage.tsx'
+import HubPage from './pages/HubPage.tsx'
 
 // Khởi tạo Lenis một lần duy nhất cho toàn app
 const lenis = new Lenis({
@@ -43,6 +47,10 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<App />} />
         <Route path="/on-track" element={<OnTrackPage />} />
         <Route path="/letter" element={<LetterPage />} />
+        <Route path="/social" element={<SocialPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/fanart" element={<FanArtPage />} />
+        <Route path="/hub" element={<HubPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

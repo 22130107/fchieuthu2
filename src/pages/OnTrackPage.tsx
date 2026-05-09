@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import NavigationMenu from '../components/NavigationMenu';
-import PhotoGallery from '../components/PhotoGallery';
-import SocialMediaSection from '../components/SocialMediaSection';
-import SmoothScroll from '../components/SmoothScroll';
+import Header from '../components/home/Header.tsx';
+import Footer from '../components/home/Footer.tsx';
+import NavigationMenu from '../components/home/NavigationMenu.tsx';
+import PhotoGallery from '../components/home/PhotoGallery.tsx';
+import SocialMediaSection from '../components/home/SocialMediaSection.tsx';
+import SmoothScroll from '../components/home/SmoothScroll.tsx';
 import { DriverProfile } from '../components/ontrack/DriverProfile';
 import { F1DriverProfile } from '../components/ontrack/F1DriverProfile';
-import AboutSection from '../components/AboutSection';
+import AboutSection from '../components/home/AboutSection.tsx';
 
 export default function OnTrackPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

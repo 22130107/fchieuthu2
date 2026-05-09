@@ -1,18 +1,18 @@
 import React from 'react';
-import Header from './components/Header';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import PhotoGallery from './components/PhotoGallery';
-import OnOffTrackSection from './components/OnOffTrackSection';
-import HelmetSection from './components/HelmetSection';
-import SocialMediaSection from './components/SocialMediaSection';
-import WorldDriversChampion from './components/WorldDriversChampion';
-import PartnersMarquee from './components/PartnersMarquee';
-import Footer from './components/Footer';
-import NavigationMenu from './components/NavigationMenu';
-import MovingBackground from './components/MovingBackground';
-import LoadingScreen from './components/LoadingScreen';
-import SmoothScroll from './components/SmoothScroll';
+import Header from './components/home/Header.tsx';
+import HeroSection from './components/home/HeroSection.tsx';
+import AboutSection from './components/home/AboutSection.tsx';
+import PhotoGallery from './components/home/PhotoGallery.tsx';
+import OnOffTrackSection from './components/home/OnOffTrackSection.tsx';
+import HelmetSection from './components/home/HelmetSection.tsx';
+import SocialMediaSection from './components/home/SocialMediaSection.tsx';
+import WorldDriversChampion from './components/home/WorldDriversChampion.tsx';
+import PartnersMarquee from './components/home/PartnersMarquee.tsx';
+import Footer from './components/home/Footer.tsx';
+import NavigationMenu from './components/home/NavigationMenu.tsx';
+import MovingBackground from './components/home/MovingBackground.tsx';
+import LoadingScreen from './components/home/LoadingScreen.tsx';
+import SmoothScroll from './components/home/SmoothScroll.tsx';
 import { useState, useEffect, useRef } from 'react';
 
 export default function App() {
