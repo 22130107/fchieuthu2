@@ -30,8 +30,8 @@ const HUB_ITEMS: HubItem[] = [
     accent: 'rgba(56,189,248,1)', span: 'wide', emoji: '🎬',
   },
   {
-    id: 2, label: 'Fan Art', sublabel: 'Discography',
-    description: 'Studio albums, EPs and singles from across the years.',
+    id: 2, label: 'Spotify', sublabel: 'Music Streaming',
+    description: 'Stream studio albums, EPs and singles from across the years.',
     href: '/fanart',
     imageUrl: '/17.jpg',
     accent: 'rgba(167,139,250,1)', emoji: '🎵',
@@ -51,7 +51,7 @@ const HUB_ITEMS: HubItem[] = [
     accent: 'rgba(52,211,153,1)', emoji: '✉️',
   },
   {
-    id: 5, label: 'On Track', sublabel: 'Achievements',
+    id: 5, label: 'Achievements', sublabel: 'On Track',
     description: 'Racing career milestones, stats and highlights.',
     href: '/on-track',
     imageUrl: '/14.jpg',

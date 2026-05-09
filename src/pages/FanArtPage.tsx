@@ -338,7 +338,7 @@ export default function FanArtPage() {
                     marginBottom: 12,
                   }}
                 >
-                  Fan Art
+                  Spotify
                 </h1>
                 <p
                   style={{

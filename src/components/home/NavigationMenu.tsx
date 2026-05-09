@@ -44,7 +44,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
       { label: 'Personality Test', href: '/#personality' },
       { label: 'Music',            href: '/#music' },
       { label: 'Projects',         href: '/projects' },
-      { label: 'Fan Art',          href: '/fanart' },
+      { label: 'Spotify',          href: '/fanart' },
       { label: 'Social',           href: '/social' },
       { label: 'English',          href: '/#english' },
       { label: 'Letter',           href: '/letter' },
