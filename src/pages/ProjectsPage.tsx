@@ -22,8 +22,7 @@ const INITIAL_PROJECTS: Project[] = [
     title: 'Echoes in Azure',
     description:
       'A visual journey exploring the intersection of brutalist architecture and fluid dynamics, shot entirely in a custom-built physical set with minimal CGI.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAK5DlGG0QBYnxtJovf4C9WBy3EJcp2VBh1Xzo9gCOmoCM_vWyDIGBOkVZHC4ynIGhBQbN6eemcnUp52Cm6vpA8qWsw-rZ-lGIuKSL2qmTSZFo4REkfDOmuAte16ctAuGf1Wk2WYsVP83bPgd85GTjbVZZa7AzapJs2MpxFn7cm_0Vj2NT5HeXBq_-4NHH1Fz7EnRiAbRB4Km0My9pZ_VB7vNh_aB6HvL6IKUoTZWkz0YOde463FRcGF-cA3v2jHukJ7-dx2_zzKjU',
+    imageUrl: '/10.jpg',
   },
   {
     id: 2,
@@ -31,8 +30,7 @@ const INITIAL_PROJECTS: Project[] = [
     category: 'Art Installation',
     title: 'Lucid Frameworks',
     description: 'Gallery exhibition at The Modernist Space, London.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuADjuAW5sHtnSGAPPjGP9njzwb6Mj6NG8LOmwp6MEWE8CwSIge460QlipwvYnmXKemfNNkdvrs_NVdgjB2TExV_VC4BCVWRRyYFpDoztQ1BRlYgFs8-PDx16qHHCQEEFZ4uZ_eGp8hoZY2x5E4m7wA4dtDgNxINfAghRCFJx_Gl7NPwW1-pnThsAkvxh6MjWU6qcjMjSku787rbNafLjcAg4zTPXSr_qwYLOdiS4mTOM0unEtFVcpYIerep3RKl1isTzx0i6qy4_jg',
+    imageUrl: '/11.jpg',
   },
   {
     id: 3,
@@ -40,8 +38,7 @@ const INITIAL_PROJECTS: Project[] = [
     category: 'Album Art',
     title: 'Atmosphere LP',
     description: 'Cover design for the upcoming studio album release.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDIDFkFFKMaKJrzJBNSVGekJDWTtsifkXISIo5JJ-xQ9io5tKieNNOPBhA5Aa5uNAJzYJEk0fo8l8PFU2hF-L0V_GQBOBPfiifyHe5Xck5KznHILGZyMIrEEtzTSVZIbONCJxXoSVLyUtqRqzlksVeq7jjoOQEsGnVb346bQr6zEex1lyYFtPtglE8nujGL7UcfyEyYYKajMvc8uPn0c577rmxO20TuvBGsOp7MjdlUGWuu_dOTOmqCbrI-X6mxCGYLM_Q-YvN6rnA',
+    imageUrl: '/15.jpg',
   },
   {
     id: 4,
@@ -49,8 +46,7 @@ const INITIAL_PROJECTS: Project[] = [
     category: 'Collaboration',
     title: 'Vogue Japan',
     description: 'Sound design and set curation for the Spring editorial campaign.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBG6aGCAfgPoPgTY3FqIwin0rCprycTt0tyV38KZ9LO8p4Bgh_aLupGaMc53kn-K-ORm9wqSk7Ivv8ZqfaWaXklBkALwoMl81MTluoqgrH17XTOHZEtU5XN3d9nchRw7NTXYBqYCdKmuuW7i66uo-P4oWaOfpgG5mDoQnl6sjf02YPWsYdXpLLKsh3Qz1ddCo9j0wxOuKGr2aUAHWarZMU9QCjboIKLqTG3IGdxb787QXu4dWfuYUXhXtX5xoytfuHiVpXb3Z0Xdoc',
+    imageUrl: '/16.jpg',
     grayscale: true,
   },
   {
@@ -59,8 +55,7 @@ const INITIAL_PROJECTS: Project[] = [
     category: 'Live Performance',
     title: 'Symphony of Light Tour',
     description: 'Stage design and visual direction for the 2024 European tour.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAOHJHf4Ol_-wS06-yFovJxYZGnP654q_CdXAQ5z1UR_yMe41QgYfXStuNgoGNCcGmOVLhGeielv8kuyx_KpLdaA0tR0FzaGkCPpvY4As25qM8Fmi78CcQdmsRCAoVQmEqHCVBSc2ISusr-B32eJP8PzDEPwIrOSq7s2IvLMTmUMSENDsg3bx3n8p9cxVBdrvLfwLNkN3ZCK1MQb8DkEn4tkY-UkFgshAd2VYzTJUuKLWO8HN9wTpCy5_9tzBQCQ7ispB2KNIpzWxM',
+    imageUrl: '/24.jpg',
   },
 ];
 
@@ -71,8 +66,7 @@ const MORE_PROJECTS: Project[] = [
     category: 'Music Video',
     title: 'Neon Requiem',
     description: 'A nocturnal short film merging jazz improvisation with urban photography.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAK5DlGG0QBYnxtJovf4C9WBy3EJcp2VBh1Xzo9gCOmoCM_vWyDIGBOkVZHC4ynIGhBQbN6eemcnUp52Cm6vpA8qWsw-rZ-lGIuKSL2qmTSZFo4REkfDOmuAte16ctAuGf1Wk2WYsVP83bPgd85GTjbVZZa7AzapJs2MpxFn7cm_0Vj2NT5HeXBq_-4NHH1Fz7EnRiAbRB4Km0My9pZ_VB7vNh_aB6HvL6IKUoTZWkz0YOde463FRcGF-cA3v2jHukJ7-dx2_zzKjU',
+    imageUrl: '/20.jpg',
   },
   {
     id: 7,
@@ -80,8 +74,7 @@ const MORE_PROJECTS: Project[] = [
     category: 'Art Installation',
     title: 'Meridian',
     description: 'An immersive sound-and-light installation for the Venice Biennale.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuADjuAW5sHtnSGAPPjGP9njzwb6Mj6NG8LOmwp6MEWE8CwSIge460QlipwvYnmXKemfNNkdvrs_NVdgjB2TExV_VC4BCVWRRyYFpDoztQ1BRlYgFs8-PDx16qHHCQEEFZ4uZ_eGp8hoZY2x5E4m7wA4dtDgNxINfAghRCFJx_Gl7NPwW1-pnThsAkvxh6MjWU6qcjMjSku787rbNafLjcAg4zTPXSr_qwYLOdiS4mTOM0unEtFVcpYIerep3RKl1isTzx0i6qy4_jg',
+    imageUrl: '/21.jpg',
   },
 ];
 

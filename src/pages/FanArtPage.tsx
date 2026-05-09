@@ -19,8 +19,7 @@ const FEATURED = {
   title: 'Echoes in the Stratosphere',
   description:
     'A conceptual journey through airy soundscapes and structured rhythms. Designed to inspire focus and lateral thinking in modern creative spaces.',
-  imageUrl:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCp6dsRGeCRftLQsPaOiKvnPL59I6ncn2RFiG0VY6MP9-pwexxrG7M2JwO8fbrW-BOOtYjiB5cYswtBgw-lZ1wswdPpT4aFlMnWWzTJVG0ksTUqDDqIWrXNAyWat3DZxVfG3I1WCZ5kKUJrWe8TvTJ7kj1VKxhLNSpW5BJF9OHVLq0y_Noe05DAHRoMHqdnFUx-Ir2kPVtLcOvPAlAmQ8YZv0Q9_UjF2VbHnwD84wjz8yi8z2BMThLTGWA1eAIo3eewruxLITGZbko',
+  imageUrl: '/orange.jpg',
   tracks: [
     { num: '01', title: 'Ascension Protocol', duration: '3:42' },
     { num: '02', title: 'Lucid Architecture', duration: '4:15' },
@@ -45,8 +44,7 @@ const CATALOG: CatalogItem[] = [
     year: '2023',
     title: 'Clear Horizon',
     subtitle: 'Studio Sessions Vol. 2',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBB1lX3Hd8Z6Mx0QpmdvVZ7REKm_cbyNsGjvQvUArEreu_tsUgexhxu0LFGtJ9V-n6I0jB4wQXJn-QYx4aWD4wPpXK05ijS6iNte7Ay_bHVGNhleTF4ZugukO3VJHGteO_esLNQUQJJDEGxOUjl9CSt1QJnN_rF8QWqbV0F0jfrPhRa_7gMIsVDP3RBJ47FU28ebzB2s5Ps3qdFpNUlIMQLTyGjDUrPZUiatWhT7kj6mWDZA6nUzkshIzEWRPtYz_EAxJu1wzOMtWM',
+    imageUrl: '/1.jpg',
   },
   {
     id: 2,
@@ -54,8 +52,7 @@ const CATALOG: CatalogItem[] = [
     year: '2023',
     title: 'Structured Light',
     subtitle: 'Acoustic Arrangements',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuA5ebsknCvHg13N1PskH2Zc77wusvrhreH2oNQSYNXnMnwQUvshuSWL9lb6wFyTVv6ynAtc4anx1EsHkOAF1QTK4dYMozzKGi3Cz-emdZJJMqRLq576ETSjJGjsV4162caevO2Y1xe2BOzUQ0A6mneVnnT3AFyIe-aBPCIB_EIHIxZkYIO5-qfyNOwyhAiQAy5x4bzxau77L_O7fzClYj2EbRrf03AEKTdwDyHTHaBaDH380igsAn33CWjfPVl16rgi8FGGYyOApxo',
+    imageUrl: '/2.jpg',
   },
   {
     id: 3,
@@ -63,8 +60,7 @@ const CATALOG: CatalogItem[] = [
     year: '2022',
     title: 'Marble Form',
     subtitle: 'Instrumental Edit',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDM1pU4FkNEnkQgTiULQrKJ2fQ1I9WegQRxKnrODynlu16O61-WtiPWUF4NjNV-EhrE1XMXHfYBqT7vBebQ6hP_jFLIppZV-w20cr0VCTqCrafLOBEGNzUS3L_JpxMCSsgxwOFb9qzsC3jhf3Phm77Ow6YAYiTQUgTKehdjNo5vIzzTXy8zmqlahC50LWQ-NjqHDP26PROgjLlw7IZMa1fPpllvOivFha4VFazb0ZM6gDOHcfYpT7LKHT41cy9Lmc8ZCNtXD8m2aPc',
+    imageUrl: '/3.jpg',
   },
   {
     id: 4,
@@ -72,8 +68,7 @@ const CATALOG: CatalogItem[] = [
     year: '2021',
     title: 'Weightless',
     subtitle: 'Studio Sessions Vol. 1',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDVQNDLcA-zEYKcAzaEw-lXksiqfzTP1f9VL8vHtRTlmoE-owhpIpBJ6Xci3vN5Lb3JIrRjN4XC0Oc7H9x_Ks9H_mj_PVd24bSgXoKCblxMDBIXGfqikd9l6b0KdYEvp1VOJ1p4Y3nHgT6AkJhxJLxIAKLIBY26GiERaygtFNmDA4LCv1jleSUiALHxBlKvDNxgo1u4nNEjcpIBDk5lCiUL2mHHvUPtFKtqy3D_2YGiIb7U2AQyHpAjwF_rS70w9XPEy2POlwGoo5E',
+    imageUrl: '/4.jpg',
   },
 ];
 

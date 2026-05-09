@@ -4,11 +4,9 @@ import NavigationMenu from '../components/home/NavigationMenu.tsx';
 import SmoothScroll from '../components/home/SmoothScroll.tsx';
 
 // ─── Feed Item Data ────────────────────────────────────────────────────────
-const AVATAR =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuCHiuAOeV0HHOYvo-QKow5Gn4fFQX5414y3rQa_eO3Hx94L1P4-_8Nuu_YPxpFmbUvyS_TBzW5eMerjPxJTK9tQeZhDu3to4qToCf4ssyFOm35OHFQhixcAMaiWMwOkmKN9GIQ2Ht5mm2aSCj2QOlrnf_U74uqnigcH6tCYZWKVx9ncVvtfOQkxyM1Cf4dnlp6DlElXJgeaHXq-q1lfXZykkBMmxUlwU7QaIGGtfEvK0LW_BolVab4MSWNRIQ1ShF3s67RfaoyIbpk';
+const AVATAR = '/orange1.webp';
 
-const STUDIO_IMG =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuB0shf1J12p7b5NyIAsFlkyKSXhATvQTCUZWOexq8Km6AjaCxFKuqom-rxbyNbsrwfXzpUEDx34MJsrQ2sMCTK1AfpI2VsUJ6wZCHgtpZKf_GL8RRuuqXKcNzEz4EFSXMTN-jRxxuJTzISCfjatQoTmbJFLgxcTiBFSu9hDmaayuWXtCx3_AITu93duJlBM8ylSkI6ijYDuFtGkGBdTEWVQHly73woFVIBBPYR74mTF81JdpMLb2O0clLx2FowEkIp8wLzH4MS5w18';
+const STUDIO_IMG = '/5.jpg';
 
 // ─── Platforms ─────────────────────────────────────────────────────────────
 const PLATFORMS = [
