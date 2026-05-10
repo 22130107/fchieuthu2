@@ -59,7 +59,7 @@ export default function SocialMediaSection({ darkBg = false }: { darkBg?: boolea
 
   return (
     <ScaleWrapper designWidth={DESIGN_WIDTH} designHeight={DESIGN_HEIGHT}>
-    <section className={`relative text-[rgb(244,_244,_237)] ${darkBg ? 'bg-black' : 'bg-transparent'} z-[5]`}>
+    <section className={`relative text-[rgb(17,17,18)] ${darkBg ? 'bg-black' : 'bg-transparent'} z-[5]`}>
       <div className="ml-auto mr-auto w-full pt-0 pb-0">
         <div className="h-[142.222px]"></div>
         <div className="items-center flex justify-center">

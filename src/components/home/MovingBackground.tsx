@@ -7,7 +7,7 @@ const BACKGROUND_CIRCLES = [
     left: '8%',
     top: '5%',
     size: 150,
-    color: 'rgba(26, 187, 240, 0.55)',   // xanh đậm
+    color: 'rgba(26, 187, 240, 0.85)',
     speed: 0.8,
     type: 'filled' as const,
   },
@@ -15,7 +15,7 @@ const BACKGROUND_CIRCLES = [
     left: '15%',
     top: '45%',
     size: 200,
-    color: 'rgba(56, 189, 248, 0.25)',   // xanh nhạt
+    color: 'rgba(56, 189, 248, 0.55)',
     speed: 1.2,
     type: 'filled' as const,
   },
@@ -23,7 +23,7 @@ const BACKGROUND_CIRCLES = [
     left: '25%',
     top: '15%',
     size: 100,
-    color: 'rgba(14, 165, 233, 0.5)',    // xanh đậm vừa
+    color: 'rgba(14, 165, 233, 0.8)',
     speed: 0.6,
     type: 'outline' as const,
   },
@@ -31,7 +31,7 @@ const BACKGROUND_CIRCLES = [
     left: '45%',
     top: '8%',
     size: 180,
-    color: 'rgba(125, 211, 252, 0.2)',   // xanh rất nhạt
+    color: 'rgba(125, 211, 252, 0.5)',
     speed: 1.0,
     type: 'filled' as const,
   },
@@ -39,7 +39,7 @@ const BACKGROUND_CIRCLES = [
     left: '65%',
     top: '25%',
     size: 120,
-    color: 'rgba(26, 187, 240, 0.45)',   // xanh đậm
+    color: 'rgba(26, 187, 240, 0.75)',
     speed: 0.9,
     type: 'outline' as const,
   },
@@ -47,7 +47,7 @@ const BACKGROUND_CIRCLES = [
     left: '75%',
     top: '12%',
     size: 160,
-    color: 'rgba(56, 189, 248, 0.35)',   // xanh vừa
+    color: 'rgba(56, 189, 248, 0.65)',
     speed: 1.1,
     type: 'filled' as const,
   },
@@ -55,7 +55,7 @@ const BACKGROUND_CIRCLES = [
     left: '85%',
     top: '35%',
     size: 90,
-    color: 'rgba(14, 165, 233, 0.6)',    // xanh đậm nhất
+    color: 'rgba(14, 165, 233, 0.85)',
     speed: 0.7,
     type: 'outline' as const,
   },
@@ -63,7 +63,7 @@ const BACKGROUND_CIRCLES = [
     left: '12%',
     top: '70%',
     size: 190,
-    color: 'rgba(125, 211, 252, 0.18)',  // xanh rất nhạt
+    color: 'rgba(125, 211, 252, 0.45)',
     speed: 1.3,
     type: 'filled' as const,
   },
@@ -71,7 +71,7 @@ const BACKGROUND_CIRCLES = [
     left: '40%',
     top: '75%',
     size: 110,
-    color: 'rgba(26, 187, 240, 0.4)',    // xanh đậm vừa
+    color: 'rgba(26, 187, 240, 0.7)',
     speed: 0.85,
     type: 'outline' as const,
   },
@@ -79,7 +79,7 @@ const BACKGROUND_CIRCLES = [
     left: '70%',
     top: '65%',
     size: 170,
-    color: 'rgba(56, 189, 248, 0.28)',   // xanh nhạt
+    color: 'rgba(56, 189, 248, 0.58)',
     speed: 1.05,
     type: 'filled' as const,
   },
@@ -87,7 +87,7 @@ const BACKGROUND_CIRCLES = [
     left: '50%',
     top: '50%',
     size: 140,
-    color: 'rgba(14, 165, 233, 0.35)',   // xanh vừa
+    color: 'rgba(14, 165, 233, 0.65)',
     speed: 1.15,
     type: 'filled' as const,
   },
