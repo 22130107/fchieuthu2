@@ -411,6 +411,7 @@ function HubCard({ item, index }: { item: HubItem; index: number }) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function HubPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const mainRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLElement>(null);
@@ -418,6 +419,23 @@ export default function HubPage() {
   const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const dividerRef = useRef<HTMLDivElement>(null);
+
+  // Banner image pairs
+  const bannerSlides = [
+    { left: '/21.jpg', right: '/24.jpg' },
+    { left: '/1.jpg', right: '/2.jpg' },
+    { left: '/7.jpg', right: '/8.jpg' },
+    { left: '/14.jpg', right: '/15.jpg' },
+    { left: '/10.jpg', right: '/11.jpg' },
+  ];
+
+  // Auto-rotate slides every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [bannerSlides.length]);
 
   // ── Entrance animations ──────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -485,7 +503,11 @@ export default function HubPage() {
   }, []);
 
   return (
-    <SmoothScroll>
+    <>
+      <Header onMenuClick={() => setIsMenuOpen(true)} />
+      {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
+      
+      <SmoothScroll>
       <div
         ref={mainRef}
         style={{
@@ -512,47 +534,179 @@ export default function HubPage() {
 
         {/* Floating particles */}
         <Particles />
-
+        
         <div style={{ position: 'relative', zIndex: 10 }}>
-          <Header onMenuClick={() => setIsMenuOpen(true)} />
-          {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
-          <main style={{ maxWidth: 1440, margin: '0 auto', padding: '56px 48px 96px' }}>
+          {/* ── Hero Banner Full Width ── */}
+          <section style={{ marginBottom: 72, position: 'relative', overflow: 'hidden' }}>
+            {/* Banner Images */}
+            <div style={{ 
+              display: 'grid', 
+              gridTemplateColumns: '1fr 1fr', 
+              gap: 0,
+              height: 'clamp(400px, 50vh, 600px)',
+              position: 'relative'
+            }}>
+              {/* Slides */}
+              {bannerSlides.map((slide, index) => (
+                <div
+                  key={index}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: 0,
+                    opacity: currentSlide === index ? 1 : 0,
+                    transition: 'opacity 1s ease-in-out',
+                    pointerEvents: currentSlide === index ? 'auto' : 'none',
+                  }}
+                >
+                  {/* Left Image */}
+                  <div style={{ 
+                    position: 'relative', 
+                    overflow: 'hidden',
+                    clipPath: 'polygon(0 0, 100% 0, 95% 100%, 0 100%)'
+                  }}>
+                    <img 
+                      src={slide.left}
+                      alt={`Banner ${index * 2 + 1}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        filter: 'brightness(0.7)',
+                        transition: 'transform 0.7s ease, filter 0.5s ease'
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)';
+                        (e.currentTarget as HTMLImageElement).style.filter = 'brightness(0.9)';
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)';
+                        (e.currentTarget as HTMLImageElement).style.filter = 'brightness(0.7)';
+                      }}
+                    />
+                  </div>
+                  
+                  {/* Right Image */}
+                  <div style={{ 
+                    position: 'relative', 
+                    overflow: 'hidden',
+                    clipPath: 'polygon(5% 0, 100% 0, 100% 100%, 0 100%)'
+                  }}>
+                    <img 
+                      src={slide.right}
+                      alt={`Banner ${index * 2 + 2}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        filter: 'brightness(0.7)',
+                        transition: 'transform 0.7s ease, filter 0.5s ease'
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)';
+                        (e.currentTarget as HTMLImageElement).style.filter = 'brightness(0.9)';
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)';
+                        (e.currentTarget as HTMLImageElement).style.filter = 'brightness(0.7)';
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
 
-            {/* ── Hero ── */}
-            <section ref={heroRef} style={{ textAlign: 'center', marginBottom: 72 }}>
-              <p ref={eyebrowRef} style={{
-                color: 'rgba(125,211,252,0.7)', textTransform: 'uppercase',
-                letterSpacing: '0.35em', fontSize: 11, marginBottom: 16,
+              {/* Gradient Overlay */}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(to bottom, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.7) 100%)',
+                pointerEvents: 'none',
+                zIndex: 1
+              }} />
+
+              {/* Content Overlay */}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                padding: '0 48px',
+                zIndex: 2
               }}>
-                Explore
-              </p>
+                <p style={{
+                  color: 'rgba(125,211,252,0.8)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.35em',
+                  fontSize: 11,
+                  marginBottom: 16,
+                  textShadow: '0 2px 8px rgba(0,0,0,0.5)'
+                }}>
+                  Explore
+                </p>
 
-              <h1 ref={titleRef} style={{
-                color: '#f0f8ff', textTransform: 'uppercase',
-                fontSize: 'clamp(40px, 7vw, 80px)',
-                letterSpacing: '-0.03em', fontWeight: 700,
-                textShadow: '0 0 80px rgba(56,189,248,0.3)',
-                lineHeight: 1.05, marginBottom: 20,
-              }}>
-                The Universe
-              </h1>
+                <h1 style={{
+                  color: '#f0f8ff',
+                  textTransform: 'uppercase',
+                  fontSize: 'clamp(48px, 8vw, 96px)',
+                  letterSpacing: '-0.03em',
+                  fontWeight: 700,
+                  textShadow: '0 4px 20px rgba(0,0,0,0.7), 0 0 80px rgba(56,189,248,0.3)',
+                  lineHeight: 1.05,
+                  marginBottom: 20,
+                }}>
+                  The Universe
+                </h1>
 
-              <p ref={subtitleRef} style={{
-                color: 'rgba(125,211,252,0.65)', fontSize: 18, lineHeight: 1.65,
-                maxWidth: 520, margin: '0 auto 36px',
-              }}>
-                Every corner of Orange97's world — music, art, performance and community — in one place.
-              </p>
-
-              <div ref={dividerRef} style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12,
-              }}>
-                <div style={{ width: 60, height: 1, background: 'rgba(125,211,252,0.3)' }} />
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'rgba(125,211,252,0.6)' }} />
-                <div style={{ width: 60, height: 1, background: 'rgba(125,211,252,0.3)' }} />
+                <p style={{
+                  color: 'rgba(244,244,237,0.9)',
+                  fontSize: 'clamp(16px, 2vw, 20px)',
+                  lineHeight: 1.65,
+                  maxWidth: 600,
+                  textShadow: '0 2px 12px rgba(0,0,0,0.7)'
+                }}>
+                  Every corner of Orange97's world — music, art, performance and community — in one place.
+                </p>
               </div>
-            </section>
+
+              {/* Slide Indicators */}
+              <div style={{
+                position: 'absolute',
+                bottom: 24,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                display: 'flex',
+                gap: 8,
+                zIndex: 3
+              }}>
+                {bannerSlides.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    style={{
+                      width: currentSlide === index ? 32 : 8,
+                      height: 8,
+                      borderRadius: 4,
+                      background: currentSlide === index 
+                        ? 'rgba(125,211,252,0.9)' 
+                        : 'rgba(125,211,252,0.3)',
+                      border: 'none',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease',
+                    }}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <main style={{ maxWidth: 1440, margin: '0 auto', padding: '0 48px 96px' }}>
 
             {/* ── Grid ── */}
             <section ref={gridRef} style={{
@@ -591,5 +745,6 @@ export default function HubPage() {
         </div>
       </div>
     </SmoothScroll>
+    </>
   );
 }

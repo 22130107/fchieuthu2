@@ -241,7 +241,11 @@ export default function ProjectsPage() {
   };
 
   return (
-    <SmoothScroll>
+    <>
+      <Header onMenuClick={() => setIsMenuOpen(true)} />
+      {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
+      
+      <SmoothScroll>
       <div
         style={{
           width: '100%',
@@ -279,10 +283,8 @@ export default function ProjectsPage() {
 
         {/* Floating particles */}
         <Particles />
-
+        
         <div style={{ position: 'relative', zIndex: 10 }}>
-          <Header onMenuClick={() => setIsMenuOpen(true)} />
-          {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
           <main style={{ padding: '0 48px 96px', maxWidth: 1440, margin: '0 auto' }}>
             {/* ── Hero ── */}
@@ -471,5 +473,6 @@ export default function ProjectsPage() {
         </div>
       </div>
     </SmoothScroll>
+    </>
   );
 }

@@ -114,20 +114,32 @@ export default function WorldDriversChampion() {
               </div>
               <a
                 href={CONTACT_HREF}
-                className="items-center border flex justify-center max-w-full h-[53.3333px] bg-[#FFB7C5] border-[#FFB7C5] text-[rgb(40,44,32)] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem]"
+                className="items-center border flex justify-center max-w-full h-[53.3333px] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] shrink-[0] rounded-[0.6rem] transition-all duration-300"
+                style={{
+                  background: 'rgb(26,187,240)',
+                  border: '1px solid rgb(26,187,240)',
+                  color: 'white',
+                  boxShadow: '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)',
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 30px rgba(26,187,240,0.9), 0 0 60px rgba(26,187,240,0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)';
+                }}
               >
                 <div className="items-center flex justify-center gap-[11.1111px]">
                   <div className="overflow-clip">
                     <div
                       aria-label="Tham gia ngay"
                       className="font-extrabold uppercase whitespace-pre-line text-[17.7778px] leading-[17.7778px]"
-                      style={{ fontVariationSettings: '"wdth" 86', textShadow: 'rgb(40, 44, 32) 0px 17.7778px 0px' }}
+                      style={{ fontVariationSettings: '"wdth" 86', textShadow: 'white 0px 17.7778px 0px' }}
                     >
                       {['T', 'H', 'A', 'M', ' ', 'G', 'I', 'A', ' ', 'N', 'G', 'A', 'Y'].map((letter, i) => (
                         <span
                           key={i}
                           className="inline-block uppercase"
-                          style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'rgb(40, 44, 32) 0px 17.7778px 0px' }}
+                          style={{ fontVariationSettings: '"wdth" 86', textDecoration: 'none', textShadow: 'white 0px 17.7778px 0px' }}
                         >
                           {letter}
                         </span>
@@ -141,6 +153,7 @@ export default function WorldDriversChampion() {
                         src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F399a1785084f4af884e54f3385ce44ed05f309cd.png?generation=1776330606253544&alt=media"
                         className="size-full overflow-clip aspect-[auto_13_/_13]"
                         alt="Arrow"
+                        style={{ filter: 'brightness(0) invert(1)' }}
                       />
                       <div className="table content-['']" style={{ gridArea: '1 / 1 / 2 / 2' }}></div>
                     </div>

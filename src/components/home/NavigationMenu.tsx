@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import gsap from 'gsap';
 import MovingBackground from './MovingBackground.tsx';
@@ -135,6 +135,38 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
     return () => ctx.revert();
   }, []);
 
+  // Stop Lenis smooth scroll and lock body scroll when menu is open
+  useEffect(() => {
+    // Save current scroll position
+    const scrollY = window.scrollY;
+    
+    // Lock body scroll at current position
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+    
+    // Stop Lenis smooth scroll
+    const lenis = (window as any).lenis;
+    if (lenis) {
+      lenis.stop();
+    }
+    
+    return () => {
+      // Resume Lenis when menu closes
+      if (lenis) {
+        lenis.start();
+      }
+      // Restore body scroll and position
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      // Restore scroll position
+      window.scrollTo(0, scrollY);
+    };
+  }, []);
+
   const renderImageColumn = (images: typeof menuImages) => {
     const displayImages = [...images, ...images];
     return (
@@ -163,7 +195,13 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
       </div>
       <div
         ref={containerRef}
-        className="fixed inset-0 bg-[rgba(40,44,32,0.85)] backdrop-blur-sm z-[200] flex items-center justify-center overflow-hidden"
+        className="fixed inset-0 bg-[rgba(40,44,32,0.85)] backdrop-blur-sm z-[200] overflow-hidden"
+        style={{ 
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
       >
       <button 
         onClick={onClose}
@@ -174,7 +212,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
 
       <div className="flex w-full max-w-[1400px] items-center justify-between px-4 md:px-10 gap-8 md:gap-20">
         {/* Images Grid — ẩn trên mobile */}
-        <div className="hidden md:grid grid-cols-2 gap-10 h-[80vh] overflow-hidden shrink-0">
+        <div className="hidden md:grid grid-cols-2 gap-10 h-[70vh] overflow-hidden shrink-0">
           <div className="left-col-images">
             {renderImageColumn(menuImages.slice(0, 6))}
           </div>
@@ -184,7 +222,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
         </div>
 
           {/* Links Section */}
-          <div className="flex flex-col items-end justify-center flex-1 text-right gap-8 md:gap-12">
+          <div className="flex flex-col items-end justify-center flex-1 text-right gap-6 md:gap-8 max-h-[70vh]">
             <div ref={linksRef} className="flex flex-col gap-2 md:gap-4">
               {activeSubmenu ? (
                 <>
@@ -206,7 +244,7 @@ export default function NavigationMenu({ onClose }: NavigationMenuProps) {
                       className="nav-link-item group relative block overflow-hidden"
                     >
                       <span
-                        className="block text-[40px] md:text-[64px] leading-tight uppercase font-bold transition-colors hover:opacity-80"
+                        className="block text-[32px] md:text-[48px] leading-tight uppercase font-bold transition-colors hover:opacity-80"
                         style={{ fontVariationSettings: '"wdth" 93, "wght" 660', color: 'rgb(221,225,210)' }}
                       >
                         {item.label}

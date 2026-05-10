@@ -67,19 +67,19 @@ export default function AboutSection({ darkBg = false }: { darkBg?: boolean }) {
           >
             {renderAboutLine(
               <>
-                <strong className="text-[#FFB7C5] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier" }}>Redefining</strong> limits,
+                <strong className="text-[rgb(26,187,240)] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier", textShadow: '0 0 20px rgba(26,187,240,0.6)' }}>Redefining</strong> limits,
               </>
             )}
             {renderAboutLine(
               <>
-                fighting for <strong className="text-[#FFB7C5] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier" }}>wins</strong>,
+                fighting for <strong className="text-[rgb(26,187,240)] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier", textShadow: '0 0 20px rgba(26,187,240,0.6)' }}>wins</strong>,
               </>
             )}
             {renderAboutLine("bringing it all in")}
             {renderAboutLine("all ways. Defining a")}
             {renderAboutLine(
               <>
-                <strong className="text-[#FFB7C5] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier" }}>legacy</strong> in Formula 1
+                <strong className="text-[rgb(26,187,240)] text-[96px] tracking-[-2px] leading-[80px] font-bold" style={{ fontFamily: "Brier", textShadow: '0 0 20px rgba(26,187,240,0.6)' }}>legacy</strong> in Formula 1
               </>
             )}
             {renderAboutLine("on and off the")}

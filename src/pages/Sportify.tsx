@@ -269,7 +269,11 @@ export default function Sportify() {
   };
 
   return (
-    <SmoothScroll>
+    <>
+      <Header onMenuClick={() => setIsMenuOpen(true)} />
+      {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
+      
+      <SmoothScroll>
       <div
         style={{
           width: '100%',
@@ -306,10 +310,8 @@ export default function Sportify() {
 
         {/* Floating particles */}
         <Particles />
-
+        
         <div style={{ position: 'relative', zIndex: 10 }}>
-          <Header onMenuClick={() => setIsMenuOpen(true)} />
-          {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
           <main style={{ paddingBottom: 96 }}>
             {/* ── Header Section ── */}
@@ -603,5 +605,6 @@ export default function Sportify() {
         </div>
       </div>
     </SmoothScroll>
+    </>
   );
 }

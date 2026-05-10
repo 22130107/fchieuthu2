@@ -239,7 +239,11 @@ export default function LetterPage() {
   }, []);
 
   return (
-    <SmoothScroll>
+    <>
+      <Header onMenuClick={() => setIsMenuOpen(true)} />
+      {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
+      
+      <SmoothScroll>
       <div
         className="w-full min-h-screen"
         style={{
@@ -257,10 +261,8 @@ export default function LetterPage() {
           position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
           background: 'radial-gradient(ellipse 70% 60% at 50% 40%, rgba(56,189,248,0.07) 0%, transparent 70%)',
         }} />
-
+        
         <div style={{ position: 'relative', zIndex: 10 }}>
-          <Header onMenuClick={() => setIsMenuOpen(true)} />
-          {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
           <main className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] py-16 px-4">
             {/* Tiêu đề */}
@@ -323,5 +325,6 @@ export default function LetterPage() {
         </div>
       </div>
     </SmoothScroll>
+    </>
   );
 }

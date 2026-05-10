@@ -41,8 +41,8 @@ const ORANGE_SIGNATURE_SVG = `
     dominant-baseline="middle" 
     font-family="'Yellowtail', cursive" 
     font-size="240" 
-    fill="#FFB7C5"
-    stroke="#FFB7C5"
+    fill="rgb(26,187,240)"
+    stroke="rgb(26,187,240)"
     stroke-width="0"
     mask="url(#signature-mask)"
   >
@@ -96,7 +96,7 @@ export default function HeroSection() {
         const signatureElements = Array.from(signature.querySelectorAll('path, text')) as (SVGPathElement | SVGTextElement)[];
         const maskPath = signature.querySelector('#mask-path') as SVGPathElement | null;
         const refreshTrigger = () => ScrollTrigger.refresh();
-        const signatureColor = '#FFB7C5'; // Cherry Blossom Pink (Hồng Phấn)
+        const signatureColor = 'rgb(26,187,240)'; // Xanh dương phát sáng
         const orderedSignatureElements = maskPath ? [maskPath] : [...signatureElements].sort((a, b) => {
           const boxA = (a as SVGGraphicsElement).getBBox();
           const boxB = (b as SVGGraphicsElement).getBBox();
@@ -445,10 +445,10 @@ export default function HeroSection() {
             ref={runningTextTopRef}
             className="absolute top-[34%] left-0 flex w-max whitespace-nowrap will-change-transform"
           >
-            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px #FFB7C5' }}>
+            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px rgb(26,187,240)' }}>
               {HERO_RUNNING_TOP_TEXT}
             </span>
-            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px #FFB7C5' }}>
+            <span className="inline-block pr-24 uppercase text-[clamp(28px,3.8vw,84px)] leading-none tracking-[-0.03em] text-transparent" style={{ WebkitTextStroke: '1px rgb(26,187,240)' }}>
               {HERO_RUNNING_TOP_TEXT}
             </span>
           </div>

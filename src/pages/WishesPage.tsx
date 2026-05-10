@@ -190,7 +190,11 @@ export default function WishesPage() {
   const emojiOptions = ['💙', '✨', '🎵', '🎹', '🌟', '📸', '💻', '🌈', '🎸', '🔥'];
 
   return (
-    <SmoothScroll>
+    <>
+      <Header onMenuClick={() => setIsMenuOpen(true)} />
+      {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
+      
+      <SmoothScroll>
       <div
         className="w-full min-h-screen"
         style={{
@@ -227,10 +231,8 @@ export default function WishesPage() {
 
         {/* Floating particles */}
         <Particles />
-
+        
         <div style={{ position: 'relative', zIndex: 10 }}>
-          <Header onMenuClick={() => setIsMenuOpen(true)} />
-          {isMenuOpen && <NavigationMenu onClose={() => setIsMenuOpen(false)} />}
 
           <main className="px-4 md:px-12 pb-24 pt-6">
             {/* ── Hero Section ── */}
@@ -446,5 +448,6 @@ export default function WishesPage() {
         </div>
       </div>
     </SmoothScroll>
+    </>
   );
 }

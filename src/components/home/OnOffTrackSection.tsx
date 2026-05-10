@@ -77,28 +77,45 @@ export default function OnOffTrackSection() {
                   {/* ON TRACK */}
                   <div className="items-end flex flex-col justify-start text-right gap-[22.2222px]">
                     <div className="relative text-right">
+                      {/* Decorative line */}
+                      <div style={{
+                        position: 'absolute', top: '10px', right: '-24px',
+                        width: '3px', height: '80%',
+                        background: 'linear-gradient(to bottom, rgb(2,100,180), transparent)',
+                        borderRadius: '2px',
+                      }} />
                       <h2
                         aria-label="ON"
-                        className="font-bold text-right uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px] text-[#FFB7C5]"
-                        style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}
+                        className="font-bold text-right uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px]"
+                        style={{
+                          fontFamily: 'Brier, Arial, sans-serif',
+                          fontVariationSettings: '"wdth" 93, "wght" 750',
+                          background: 'linear-gradient(135deg, rgb(2,100,180) 0%, rgb(14,165,233) 100%)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                        }}
                       >
-                        {renderOnOffLine("ON")}
+                        ON
                       </h2>
                       <h2
                         aria-label="TRACK"
                         className="font-bold text-right uppercase whitespace-pre-line text-[124.444px] tracking-[-4.44444px] leading-[105.778px]"
-                        style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
+                        style={{
+                          fontVariationSettings: '"wdth" 93, "wght" 750',
+                          WebkitTextStroke: '2px rgb(14,165,233)',
+                          color: 'transparent',
+                        }}
                       >
-                        {renderOnOffLine("TRACK")}
+                        TRACK
                       </h2>
-                      <div className="absolute text-right w-[283.399px] h-[215.556px] top-[0%] right-[-17.7778px] bottom-[0%] z-[10]">
-                        <img
-                          src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F3201fd8b55b338ad42d7a328fbeb9556aa50b1d8.png?generation=1776330604310126&alt=media"
-                          className="inline-block size-full overflow-clip text-right aspect-[auto_283_/_215]"
-                          style={{ textDecoration: 'none' }}
-                          alt="Graphic"
-                        />
-                      </div>
+                      {/* Small accent dot */}
+                      <div style={{
+                        position: 'absolute', bottom: '-8px', right: 0,
+                        width: '8px', height: '8px', borderRadius: '50%',
+                        background: 'rgb(2,100,180)',
+                        boxShadow: '0 0 12px rgba(2,100,180,0.8)',
+                      }} />
                     </div>
                     <div className="flex flex-col text-right w-[373.333px] mt-[22.2222px]">
                       <p className="text-right whitespace-pre-line text-[22.2222px] tracking-[-0.222222px] leading-[27.7778px]" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>
@@ -112,11 +129,23 @@ export default function OnOffTrackSection() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <a href="/on-track" className="items-center aspect-square border flex justify-center max-w-full w-[66.6667px] h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]">
+                      <a href="/on-track" className="items-center aspect-square border flex justify-center max-w-full w-[66.6667px] h-[66.6667px] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem] transition-all duration-300"
+                        style={{
+                          background: 'rgb(2,100,180)',
+                          border: '1px solid rgb(2,100,180)',
+                          boxShadow: '0 0 20px rgba(2,100,180,0.8), 0 0 40px rgba(2,100,180,0.4)',
+                        }}
+                        onMouseEnter={(e) => {
+                          (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 30px rgba(2,100,180,1), 0 0 60px rgba(2,100,180,0.6)';
+                        }}
+                        onMouseLeave={(e) => {
+                          (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 20px rgba(2,100,180,0.8), 0 0 40px rgba(2,100,180,0.4)';
+                        }}
+                      >
                         <div className="items-center flex justify-center gap-[11.1111px]">
                           <div className="items-center aspect-square flex justify-center relative w-[21.3333px]">
                             <div className="aspect-square flex pointer-events-none h-[17.7778px] rotate-180">
-                              <img src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F91979b02c33ab72dd4b7289e7d8dbd2c1bcedf48.png?generation=1776330604302170&alt=media" className="size-full overflow-clip pointer-events-none aspect-[auto_17_/_17]" alt="Arrow" />
+                              <img src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F91979b02c33ab72dd4b7289e7d8dbd2c1bcedf48.png?generation=1776330604302170&alt=media" className="size-full overflow-clip pointer-events-none aspect-[auto_17_/_17]" alt="Arrow" style={{ filter: 'brightness(0) invert(1)' }} />
                             </div>
                           </div>
                         </div>
@@ -124,23 +153,58 @@ export default function OnOffTrackSection() {
                     </div>
                   </div>
 
+                  {/* Divider */}
+                  <div style={{
+                    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                    gap: '8px', padding: '20px 0',
+                  }}>
+                    <div style={{ width: '1px', flex: 1, background: 'linear-gradient(to bottom, transparent, rgba(14,165,233,0.5), transparent)' }} />
+                    <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'rgb(14,165,233)', boxShadow: '0 0 8px rgba(14,165,233,0.8)' }} />
+                    <div style={{ width: '1px', flex: 1, background: 'linear-gradient(to bottom, transparent, rgba(14,165,233,0.5), transparent)' }} />
+                  </div>
+
                   {/* OFF TRACK */}
                   <div className="items-start flex flex-col justify-start text-left gap-[22.2222px]">
                     <div className="relative text-left">
+                      {/* Decorative line */}
+                      <div style={{
+                        position: 'absolute', top: '10px', left: '-24px',
+                        width: '3px', height: '80%',
+                        background: 'linear-gradient(to bottom, rgb(14,165,233), transparent)',
+                        borderRadius: '2px',
+                      }} />
                       <h2
                         aria-label="OFF"
                         className="font-bold text-left uppercase whitespace-pre-line text-[130px] tracking-[-3.88889px] leading-[105.3px]"
-                        style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}
+                        style={{
+                          fontFamily: 'Brier, Arial, sans-serif',
+                          fontVariationSettings: '"wdth" 93, "wght" 750',
+                          WebkitTextStroke: '2px rgb(14,165,233)',
+                          color: 'transparent',
+                        }}
                       >
-                        {renderOnOffLine("OFF")}
+                        OFF
                       </h2>
                       <h2
                         aria-label="TRACK"
                         className="font-bold text-left uppercase whitespace-pre-line text-[124.444px] tracking-[-4.44444px] leading-[105.778px]"
-                        style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
+                        style={{
+                          fontVariationSettings: '"wdth" 93, "wght" 750',
+                          background: 'linear-gradient(135deg, rgb(14,165,233) 0%, rgb(125,211,252) 100%)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                        }}
                       >
-                        {renderOnOffLine("TRACK")}
+                        TRACK
                       </h2>
+                      {/* Small accent dot */}
+                      <div style={{
+                        position: 'absolute', bottom: '-8px', left: 0,
+                        width: '8px', height: '8px', borderRadius: '50%',
+                        background: 'rgb(14,165,233)',
+                        boxShadow: '0 0 12px rgba(14,165,233,0.8)',
+                      }} />
                     </div>
                     <div className="items-start flex flex-col justify-start text-left w-[373.333px] mt-[22.2222px]">
                       <p className="text-left whitespace-pre-line text-[22.2222px] tracking-[-0.222222px] leading-[27.7778px]" style={{ fontVariationSettings: '"wdth" 100, "wght" 500' }}>
@@ -154,11 +218,23 @@ export default function OnOffTrackSection() {
                       </p>
                     </div>
                     <div className="text-left">
-                      <a href="https://landonorris.com/off-track" className="items-center aspect-square border flex justify-center max-w-full w-[66.6667px] h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem]">
+                      <a href="https://landonorris.com/off-track" className="items-center aspect-square border flex justify-center max-w-full w-[66.6667px] h-[66.6667px] pt-0 pr-[17.7778px] pb-0 pl-[17.7778px] rounded-[0.6rem] transition-all duration-300"
+                        style={{
+                          background: 'rgb(14,165,233)',
+                          border: '1px solid rgb(14,165,233)',
+                          boxShadow: '0 0 20px rgba(14,165,233,0.7), 0 0 40px rgba(14,165,233,0.3)',
+                        }}
+                        onMouseEnter={(e) => {
+                          (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 30px rgba(14,165,233,0.9), 0 0 60px rgba(14,165,233,0.5)';
+                        }}
+                        onMouseLeave={(e) => {
+                          (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 20px rgba(14,165,233,0.7), 0 0 40px rgba(14,165,233,0.3)';
+                        }}
+                      >
                         <div className="items-center flex justify-center gap-[11.1111px]">
                           <div className="items-center aspect-square flex justify-center relative w-[21.3333px]">
                             <div className="aspect-square flex pointer-events-none h-[17.7778px]">
-                              <img src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F91979b02c33ab72dd4b7289e7d8dbd2c1bcedf48.png?generation=1776330604302170&alt=media" className="size-full overflow-clip pointer-events-none aspect-[auto_17_/_17]" alt="Arrow" />
+                              <img src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F91979b02c33ab72dd4b7289e7d8dbd2c1bcedf48.png?generation=1776330604302170&alt=media" className="size-full overflow-clip pointer-events-none aspect-[auto_17_/_17]" alt="Arrow" style={{ filter: 'brightness(0) invert(1)' }} />
                             </div>
                           </div>
                         </div>

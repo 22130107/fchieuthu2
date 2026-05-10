@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router';
 
 interface HeaderProps {
@@ -12,33 +11,55 @@ export default function Header({ onMenuClick }: HeaderProps) {
   return (
     <div className="items-center flex justify-between pointer-events-none fixed left-[0%] top-[0%] right-[0%] z-[120]">
       <div className="items-center flex justify-between pointer-events-none relative w-full left-[0%] top-[0%] right-[0%] px-4 md:p-[22.2222px] z-[50]">
-        <Link to="/" className="block max-w-full origin-[0px_0px]">
+
+        {/* Brand Name */}
+        <Link to="/" className="block max-w-full origin-[0px_0px] pointer-events-auto">
           <div className="h-[44px] md:h-[66.6667px] flex items-center">
             <span
-              className="font-extrabold uppercase tracking-[-0.04em] text-[22px] md:text-[32px] leading-none text-[rgb(17,_17,_18)]"
-              style={{ fontVariationSettings: '"wdth" 86, "wght" 850' }}
+              className="font-extrabold uppercase tracking-[-0.04em] text-[22px] md:text-[32px] leading-none"
+              style={{
+                fontVariationSettings: '"wdth" 86, "wght" 850',
+                color: 'rgb(26,187,240)',
+                textShadow: '0 0 20px rgba(26,187,240,0.8), 0 0 40px rgba(26,187,240,0.4)',
+              }}
             >
               {BRAND_NAME}
             </span>
           </div>
         </Link>
+
+        {/* Right buttons */}
         <div className="items-start flex justify-start origin-[100%_0px] gap-[8px] md:gap-[11.1111px]">
+          {/* Contact Button */}
           <a
             href={CONTACT_HREF}
-            className="items-center border flex justify-center max-w-full h-[44px] md:h-[66.6667px] bg-[#FFB7C5] border-[#FFB7C5] text-[rgb(40,_44,_32)] px-3 md:pr-[17.7778px] md:pl-[17.7778px] shrink-[0] rounded-[0.6rem] pointer-events-auto"
+            className="items-center border flex justify-center max-w-full h-[44px] md:h-[66.6667px] px-3 md:pr-[17.7778px] md:pl-[17.7778px] shrink-[0] rounded-[0.6rem] pointer-events-auto transition-all duration-300"
+            style={{
+              background: 'rgb(26,187,240)',
+              border: '1px solid rgb(26,187,240)',
+              color: 'white',
+              boxShadow: '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.background = 'rgb(14,165,233)';
+              (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 30px rgba(26,187,240,0.9), 0 0 60px rgba(26,187,240,0.5)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.background = 'rgb(26,187,240)';
+              (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)';
+            }}
           >
             <div className="items-center flex justify-center gap-[6px] md:gap-[11.1111px]">
               <div className="items-center aspect-square flex justify-center relative w-[18px] md:w-[21.3333px]">
                 <div className="flex h-[18px] md:h-[21.3333px]">
-                  <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
                   <div className="fill-none size-full overflow-hidden align-middle">
                     <img
                       src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F7aa88c4c8cbe1d77e2c8e70bb0b1d05885d12b9f.svg?generation=1777189216780603&alt=media"
                       className="block size-full"
                       alt="Contact icon"
+                      style={{ filter: 'brightness(0) invert(1)' }}
                     />
                   </div>
-                  <div className="table content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
                 </div>
               </div>
               <div className="overflow-clip hidden sm:block">
@@ -52,40 +73,46 @@ export default function Header({ onMenuClick }: HeaderProps) {
               </div>
             </div>
           </a>
+
+          {/* Hamburger Button */}
           <button
             aria-label="Open navigation menu"
             role="button"
             onClick={onMenuClick}
-            className="items-center aspect-square flex justify-center text-center w-[44px] h-[44px] md:w-[66.6667px] md:h-[66.6667px] bg-black/0 text-[rgb(17,_17,_18)] rounded-[0.822225rem] pointer-events-auto"
-            style={{ appearance: "button" }}
+            className="overflow-hidden rounded-[0.822225rem] pointer-events-auto transition-all duration-300 w-[44px] h-[44px] md:w-[66.6667px] md:h-[66.6667px]"
+            style={{
+              padding: 0,
+              background: 'rgb(26,187,240)',
+              border: '1px solid rgb(26,187,240)',
+              boxShadow: '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)',
+              appearance: 'button',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = 'rgb(14,165,233)';
+              (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 30px rgba(26,187,240,0.9), 0 0 60px rgba(26,187,240,0.5)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = 'rgb(26,187,240)';
+              (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 20px rgba(26,187,240,0.7), 0 0 40px rgba(26,187,240,0.3)';
+            }}
           >
-            <div className="text-center w-[44px] h-[44px] md:w-[66.6667px] md:h-[66.6667px]">
-              <div className="table text-center content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
-              <img
-                src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F0a43ca43e095fa685f8c2ecf8c6c7f5b9b94cdf1.png?generation=1776330603767040&alt=media"
-                className="inline-block size-full overflow-clip text-center aspect-[auto_79_/_79]"
-                style={{ textDecoration: "none" }}
-                alt="Menu"
-              />
-              <div className="table text-center content-['']" style={{ gridArea: "1 / 1 / 2 / 2" }}></div>
-            </div>
+            <img
+              src="https://storage.googleapis.com/download/storage/v1/b/prd-storytodesign.appspot.com/o/h2d-ext-asset%2F0a43ca43e095fa685f8c2ecf8c6c7f5b9b94cdf1.png?generation=1776330603767040&alt=media"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'brightness(0) invert(1)',
+                display: 'block',
+              }}
+              alt="Menu"
+            />
           </button>
         </div>
-        <div className="items-center flex h-full justify-center pointer-events-none absolute left-[0%] top-[0%] right-[0%] z-[1]">
-          <Link
-            to="/"
-            className="items-center flex justify-center max-w-full text-[rgb(84,_87,_76)] gap-[22.2222px]"
-          >
-            <div className="w-[40px] h-[40px] md:w-[48.8889px] md:h-[48.8889px] text-[rgb(75,_78,_67)] rounded-full border border-[rgba(75,78,67,0.35)] flex items-center justify-center">
-              <span
-                className="font-extrabold uppercase text-[10px] md:text-[12px] tracking-[0.08em] leading-none"
-                style={{ fontVariationSettings: '"wdth" 86, "wght" 850' }}
-              >
-                HTH
-              </span>
-            </div>
-          </Link>
-        </div>
+
       </div>
     </div>
   );

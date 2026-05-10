@@ -98,7 +98,7 @@ export default function HelmetSection() {
                 className="font-bold uppercase whitespace-pre-line text-[80px] tracking-[-2.22222px] leading-[70.88px]"
                 style={{ fontVariationSettings: '"wdth" 93, "wght" 750' }}
               >
-                <span className="uppercase text-[#FFB7C5] text-[83.3333px] leading-[73.8333px]" style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750' }}>
+                <span className="uppercase text-[rgb(26,187,240)] text-[83.3333px] leading-[73.8333px]" style={{ fontFamily: 'Brier, Arial, sans-serif', fontVariationSettings: '"wdth" 93, "wght" 750', textShadow: '0 0 20px rgba(26,187,240,0.6)' }}>
                   {renderHelmetLine("Hall of Fame")}
                 </span>
               </h2>
@@ -130,7 +130,7 @@ export default function HelmetSection() {
                 <div
                   key={imageNumber}
                   role="listitem"
-                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[#FFB7C5] transition-colors duration-300"
+                  className="relative border border-gray-700 rounded-lg overflow-hidden hover:border-[rgb(26,187,240)] transition-colors duration-300"
                   style={{ gridArea: `${row} / ${col} / ${row + 1} / ${col + 1}` }}
                 >
                   <ImageWithHover
