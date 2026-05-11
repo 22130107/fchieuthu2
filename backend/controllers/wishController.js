@@ -49,33 +49,48 @@ export const getWishes = async (req, res) => {
     const userId = req.user ? req.user.id : null;
     const { status, limit = 50, offset = 0 } = req.query;
 
+    // Ensure wish_likes table exists
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS wish_likes (
+        id INT NOT NULL AUTO_INCREMENT,
+        wish_id INT NOT NULL,
+        user_id INT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        UNIQUE KEY unique_wish_like (wish_id, user_id),
+        FOREIGN KEY (wish_id) REFERENCES wishes(id) ON DELETE CASCADE,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+    `);
+
     let query = `
       SELECT w.*, u.username, u.full_name, u.avatar_url,
-             approver.username as approver_username
-      FROM wishes w 
-      JOIN users u ON w.user_id = u.id 
+             approver.username as approver_username,
+             COUNT(DISTINCT wl.id) as like_count
+             ${userId ? ', MAX(CASE WHEN wl2.user_id = ? THEN 1 ELSE 0 END) as is_liked' : ', 0 as is_liked'}
+      FROM wishes w
+      JOIN users u ON w.user_id = u.id
       LEFT JOIN users approver ON w.approved_by = approver.id
+      LEFT JOIN wish_likes wl ON wl.wish_id = w.id
+      ${userId ? 'LEFT JOIN wish_likes wl2 ON wl2.wish_id = w.id AND wl2.user_id = ?' : ''}
       WHERE 1=1
     `;
-    const params = [];
+    const params = userId ? [userId, userId] : [];
 
     if (userId) {
-      // If user is logged in, show approved public wishes OR their own wishes
       query += ` AND (w.user_id = ? OR (w.is_public = 1 AND w.is_approved = 1))`;
       params.push(userId);
     } else {
-      // If not logged in, only show approved public wishes
       query += ` AND w.is_public = 1 AND w.is_approved = 1`;
     }
 
-    // Filter by status if provided
     if (status === 'pending') {
       query += ` AND w.is_approved = 0`;
     } else if (status === 'approved') {
       query += ` AND w.is_approved = 1`;
     }
 
-    query += ` ORDER BY w.created_at DESC LIMIT ? OFFSET ?`;
+    query += ` GROUP BY w.id ORDER BY w.created_at DESC LIMIT ? OFFSET ?`;
     params.push(parseInt(limit), parseInt(offset));
 
     const [wishes] = await pool.query(query, params);
@@ -83,19 +98,11 @@ export const getWishes = async (req, res) => {
     res.json({
       success: true,
       data: wishes,
-      pagination: {
-        limit: parseInt(limit),
-        offset: parseInt(offset),
-        total: wishes.length
-      }
+      pagination: { limit: parseInt(limit), offset: parseInt(offset), total: wishes.length },
     });
-
   } catch (error) {
     console.error('Get wishes error:', error);
-    res.status(500).json({ 
-      success: false, 
-      message: 'Server error' 
-    });
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };
 
@@ -334,44 +341,28 @@ export const approveWish = async (req, res) => {
   }
 };
 
-// Reject a wish (admin only)
+// Reject a wish (admin only) — xóa luôn khỏi DB
 export const rejectWish = async (req, res) => {
   try {
     const { id } = req.params;
     const adminId = req.user.id;
 
-    // Check if wish exists
     const [wishes] = await pool.query('SELECT * FROM wishes WHERE id = ?', [id]);
-
     if (wishes.length === 0) {
-      return res.status(404).json({ 
-        success: false, 
-        message: 'Wish not found' 
-      });
+      return res.status(404).json({ success: false, message: 'Wish not found' });
     }
 
-    await pool.query(
-      'UPDATE wishes SET is_approved = 0, approved_by = NULL WHERE id = ?',
-      [id]
-    );
+    await pool.query('DELETE FROM wishes WHERE id = ?', [id]);
 
-    // Log activity
     await pool.query(
       'INSERT INTO activity_log (user_id, action, target_type, target_id) VALUES (?, ?, ?, ?)',
       [adminId, 'reject_wish', 'wish', id]
     );
 
-    res.json({
-      success: true,
-      message: 'Wish rejected successfully'
-    });
-
+    res.json({ success: true, message: 'Wish rejected and deleted' });
   } catch (error) {
     console.error('Reject wish error:', error);
-    res.status(500).json({ 
-      success: false, 
-      message: 'Server error' 
-    });
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };
 
@@ -397,5 +388,52 @@ export const getPendingWishes = async (req, res) => {
       success: false, 
       message: 'Server error' 
     });
+  }
+};
+
+// ─── Wish Likes ───────────────────────────────────────────────────────────
+
+export const toggleWishLike = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user_id = req.user.id;
+
+    // Ensure table exists (create on first use)
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS wish_likes (
+        id INT NOT NULL AUTO_INCREMENT,
+        wish_id INT NOT NULL,
+        user_id INT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        UNIQUE KEY unique_wish_like (wish_id, user_id),
+        FOREIGN KEY (wish_id) REFERENCES wishes(id) ON DELETE CASCADE,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      ) ENGINE=InnoDB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+    `);
+
+    const [existing] = await pool.query(
+      'SELECT id FROM wish_likes WHERE wish_id = ? AND user_id = ?',
+      [id, user_id]
+    );
+
+    if (existing.length > 0) {
+      await pool.query('DELETE FROM wish_likes WHERE wish_id = ? AND user_id = ?', [id, user_id]);
+    } else {
+      await pool.query('INSERT INTO wish_likes (wish_id, user_id) VALUES (?, ?)', [id, user_id]);
+    }
+
+    const [countResult] = await pool.query(
+      'SELECT COUNT(*) as total FROM wish_likes WHERE wish_id = ?', [id]
+    );
+
+    res.json({
+      success: true,
+      liked: existing.length === 0,
+      total_likes: countResult[0].total,
+    });
+  } catch (error) {
+    console.error('Toggle wish like error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };

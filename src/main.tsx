@@ -12,6 +12,9 @@ import FanArtPage from './pages/Sportify.tsx'
 import HubPage from './pages/HubPage.tsx'
 import WishesPage from './pages/WishesPage.tsx'
 import FanArtGalleryPage from './pages/FanArtPage.tsx'
+import AuthPage from './pages/AuthPage.tsx'
+import ProfilePage from './pages/ProfilePage.tsx'
+import AdminPage from './pages/AdminPage.tsx'
 
 // Khởi tạo Lenis một lần duy nhất cho toàn app
 const lenis = new Lenis({
@@ -57,6 +60,9 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/hub" element={<HubPage />} />
         <Route path="/wishes" element={<WishesPage />} />
         <Route path="/fanart" element={<FanArtGalleryPage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

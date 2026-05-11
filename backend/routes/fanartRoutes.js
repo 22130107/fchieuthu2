@@ -10,43 +10,45 @@ import {
   // Admin functions
   getPendingFanarts,
   approveFanart,
-  rejectFanart
+  rejectFanart,
+  // Likes & Comments
+  toggleLike,
+  getLikes,
+  getComments,
+  addComment,
+  deleteComment,
 } from '../controllers/fanartController.js';
 import { authenticateToken, isAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Validation rules
 const fanartValidation = [
-  body('title')
-    .optional()
-    .trim()
-    .isLength({ max: 200 })
-    .withMessage('Title must not exceed 200 characters'),
-  body('description')
-    .optional()
-    .trim(),
-  body('image_url')
-    .trim()
-    .notEmpty()
-    .withMessage('Image URL is required')
-    .isLength({ max: 255 })
-    .withMessage('Image URL must not exceed 255 characters')
+  body('title').optional().trim().isLength({ max: 200 }),
+  body('description').optional().trim(),
+  body('image_url').trim().notEmpty().isLength({ max: 255 }),
 ];
 
-// Public routes
-router.get('/', getFanarts); // Get approved fanarts (public)
+// ── Static routes FIRST (trước /:id để không bị match nhầm) ──────────────
+router.get('/',                                    getFanarts);
+router.post('/',          authenticateToken,       fanartValidation, createFanart);
+router.get('/my-fanarts', authenticateToken,       getMyFanarts);
+router.get('/admin/pending', authenticateToken,    isAdmin, getPendingFanarts);
 
-// Protected routes (require authentication)
-router.post('/', authenticateToken, fanartValidation, createFanart);
-router.get('/my-fanarts', authenticateToken, getMyFanarts);
-router.get('/:id', getFanartById);
-router.put('/:id', authenticateToken, fanartValidation, updateFanart);
-router.delete('/:id', authenticateToken, deleteFanart);
+// ── Comment delete — static segment "comments" phải trước /:id ───────────
+router.delete('/comments/:commentId', authenticateToken, deleteComment);
 
-// Admin routes
-router.get('/admin/pending', authenticateToken, isAdmin, getPendingFanarts);
-router.post('/:id/approve', authenticateToken, isAdmin, approveFanart);
-router.post('/:id/reject', authenticateToken, isAdmin, rejectFanart);
+// ── Dynamic /:id routes ───────────────────────────────────────────────────
+router.get('/:id',                                 getFanartById);
+router.put('/:id',        authenticateToken,       fanartValidation, updateFanart);
+router.delete('/:id',     authenticateToken,       deleteFanart);
+
+router.post('/:id/approve', authenticateToken,     isAdmin, approveFanart);
+router.post('/:id/reject',  authenticateToken,     isAdmin, rejectFanart);
+
+router.get('/:id/likes',                           getLikes);
+router.post('/:id/like',  authenticateToken,       toggleLike);
+
+router.get('/:id/comments',                        getComments);
+router.post('/:id/comments', authenticateToken,    addComment);
 
 export default router;

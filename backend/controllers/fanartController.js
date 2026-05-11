@@ -48,18 +48,28 @@ export const createFanart = async (req, res) => {
 export const getFanarts = async (req, res) => {
   try {
     const { limit = 50, offset = 0 } = req.query;
+    const user_id = req.user ? req.user.id : null;
 
     const [fanarts] = await pool.query(
-      `SELECT f.*, 
+      `SELECT f.*,
               u.username, u.full_name, u.avatar_url,
-              approver.username as approver_username
-       FROM fanarts f 
+              approver.username as approver_username,
+              COUNT(DISTINCT fl.id) as like_count,
+              COUNT(DISTINCT fc.id) as comment_count
+              ${user_id ? ', MAX(CASE WHEN fl2.user_id = ? THEN 1 ELSE 0 END) as is_liked' : ', 0 as is_liked'}
+       FROM fanarts f
        JOIN users u ON f.user_id = u.id
        LEFT JOIN users approver ON f.approved_by = approver.id
+       LEFT JOIN fanart_likes fl ON fl.fanart_id = f.id
+       LEFT JOIN fanart_comments fc ON fc.fanart_id = f.id
+       ${user_id ? 'LEFT JOIN fanart_likes fl2 ON fl2.fanart_id = f.id AND fl2.user_id = ?' : ''}
        WHERE f.status = 'approved'
+       GROUP BY f.id
        ORDER BY f.approved_at DESC, f.created_at DESC
        LIMIT ? OFFSET ?`,
-      [parseInt(limit), parseInt(offset)]
+      user_id
+        ? [user_id, user_id, parseInt(limit), parseInt(offset)]
+        : [parseInt(limit), parseInt(offset)]
     );
 
     const [countResult] = await pool.query(
@@ -69,19 +79,11 @@ export const getFanarts = async (req, res) => {
     res.json({
       success: true,
       data: fanarts,
-      pagination: {
-        limit: parseInt(limit),
-        offset: parseInt(offset),
-        total: countResult[0].total
-      }
+      pagination: { limit: parseInt(limit), offset: parseInt(offset), total: countResult[0].total },
     });
-
   } catch (error) {
     console.error('Get fanarts error:', error);
-    res.status(500).json({ 
-      success: false, 
-      message: 'Server error' 
-    });
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };
 
@@ -401,5 +403,144 @@ export const rejectFanart = async (req, res) => {
       success: false, 
       message: 'Server error' 
     });
+  }
+};
+
+// ─── Likes ────────────────────────────────────────────────────────────────
+
+// Toggle like (like nếu chưa like, unlike nếu đã like)
+export const toggleLike = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user_id = req.user.id;
+
+    const [existing] = await pool.query(
+      'SELECT id FROM fanart_likes WHERE fanart_id = ? AND user_id = ?',
+      [id, user_id]
+    );
+
+    if (existing.length > 0) {
+      await pool.query('DELETE FROM fanart_likes WHERE fanart_id = ? AND user_id = ?', [id, user_id]);
+    } else {
+      await pool.query('INSERT INTO fanart_likes (fanart_id, user_id) VALUES (?, ?)', [id, user_id]);
+    }
+
+    const [countResult] = await pool.query(
+      'SELECT COUNT(*) as total FROM fanart_likes WHERE fanart_id = ?', [id]
+    );
+
+    res.json({
+      success: true,
+      liked: existing.length === 0,
+      total_likes: countResult[0].total,
+    });
+  } catch (error) {
+    console.error('Toggle like error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Lấy trạng thái like + tổng like của một fanart
+export const getLikes = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user_id = req.user ? req.user.id : null;
+
+    const [countResult] = await pool.query(
+      'SELECT COUNT(*) as total FROM fanart_likes WHERE fanart_id = ?', [id]
+    );
+
+    let liked = false;
+    if (user_id) {
+      const [existing] = await pool.query(
+        'SELECT id FROM fanart_likes WHERE fanart_id = ? AND user_id = ?', [id, user_id]
+      );
+      liked = existing.length > 0;
+    }
+
+    res.json({ success: true, total_likes: countResult[0].total, liked });
+  } catch (error) {
+    console.error('Get likes error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// ─── Comments ─────────────────────────────────────────────────────────────
+
+// Lấy tất cả comments của một fanart
+export const getComments = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const [comments] = await pool.query(
+      `SELECT fc.id, fc.content, fc.created_at,
+              u.id as user_id, u.username, u.full_name, u.avatar_url
+       FROM fanart_comments fc
+       JOIN users u ON fc.user_id = u.id
+       WHERE fc.fanart_id = ?
+       ORDER BY fc.created_at ASC`,
+      [id]
+    );
+
+    res.json({ success: true, data: comments });
+  } catch (error) {
+    console.error('Get comments error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Thêm comment
+export const addComment = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { content } = req.body;
+    const user_id = req.user.id;
+
+    if (!content || !content.trim()) {
+      return res.status(400).json({ success: false, message: 'Content is required' });
+    }
+
+    const [result] = await pool.query(
+      'INSERT INTO fanart_comments (fanart_id, user_id, content) VALUES (?, ?, ?)',
+      [id, user_id, content.trim()]
+    );
+
+    const [comments] = await pool.query(
+      `SELECT fc.id, fc.content, fc.created_at,
+              u.id as user_id, u.username, u.full_name, u.avatar_url
+       FROM fanart_comments fc
+       JOIN users u ON fc.user_id = u.id
+       WHERE fc.id = ?`,
+      [result.insertId]
+    );
+
+    res.status(201).json({ success: true, data: comments[0] });
+  } catch (error) {
+    console.error('Add comment error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Xóa comment (chủ comment hoặc admin)
+export const deleteComment = async (req, res) => {
+  try {
+    const { commentId } = req.params;
+    const user_id = req.user.id;
+    const role = req.user.role;
+
+    const [comments] = await pool.query('SELECT * FROM fanart_comments WHERE id = ?', [commentId]);
+    if (comments.length === 0) {
+      return res.status(404).json({ success: false, message: 'Comment not found' });
+    }
+
+    if (comments[0].user_id !== user_id && role !== 'admin') {
+      return res.status(403).json({ success: false, message: 'Permission denied' });
+    }
+
+    await pool.query('DELETE FROM fanart_comments WHERE id = ?', [commentId]);
+    res.json({ success: true, message: 'Comment deleted' });
+  } catch (error) {
+    console.error('Delete comment error:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };

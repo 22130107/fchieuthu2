@@ -9,6 +9,7 @@ import adminPostRoutes from './routes/adminPostRoutes.js';
 import fanartRoutes from './routes/fanartRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import quizRoutes from './routes/quizRoutes.js';
+import pageLetterRoutes from './routes/pageLetterRoutes.js';
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ app.use('/api/admin/posts', adminPostRoutes);
 app.use('/api/fanarts', fanartRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/quiz', quizRoutes);
+app.use('/api/page-letters', pageLetterRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -72,4 +74,11 @@ app.listen(PORT, () => {
   console.log(`🎨 Fanarts API enabled!`);
   console.log(`☁️  Upload API enabled!`);
   console.log(`📸 Cloudinary configured: ${process.env.CLOUDINARY_CLOUD_NAME || 'Not configured'}`);
+}).on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} is already in use. Please kill the existing process or change PORT in .env`);
+    process.exit(1);
+  } else {
+    throw err;
+  }
 });

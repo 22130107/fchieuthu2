@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useAuth } from '../../hooks/useAuth.ts';
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -7,6 +8,8 @@ interface HeaderProps {
 export default function Header({ onMenuClick }: HeaderProps) {
   const BRAND_NAME = 'ORANGE';
   const CONTACT_HREF = 'mailto:business@landonorris.com';
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div className="items-center flex justify-between pointer-events-none fixed left-[0%] top-[0%] right-[0%] z-[120]">
@@ -30,6 +33,39 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
         {/* Right buttons */}
         <div className="items-start flex justify-start origin-[100%_0px] gap-[8px] md:gap-[11.1111px]">
+          {/* User button */}
+          {user ? (
+            <div className="flex items-center gap-2 pointer-events-auto">
+              <Link
+                to="/profile"
+                className="h-[44px] md:h-[66.6667px] px-3 md:px-4 rounded-[0.6rem] flex items-center transition-all duration-300"
+                style={{ background: 'rgba(26,187,240,0.1)', border: '1px solid rgba(26,187,240,0.4)', color: 'rgb(26,187,240)', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', textDecoration: 'none', textShadow: '0 0 10px rgba(26,187,240,0.5)', gap: 6 }}
+              >
+                {user.role === 'admin' && <span style={{ color: 'rgba(251,191,36,0.9)' }}>👑</span>}
+                {user.username}
+              </Link>
+              <button
+                onClick={() => { logout(); navigate('/'); }}
+                className="h-[44px] md:h-[66.6667px] px-3 md:px-4 rounded-[0.6rem] transition-all duration-300"
+                style={{ background: 'rgba(26,187,240,0.1)', border: '1px solid rgba(26,187,240,0.4)', color: 'rgb(26,187,240)', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', cursor: 'pointer' }}
+                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(26,187,240,0.2)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'rgba(26,187,240,0.1)')}
+              >
+                Đăng xuất
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => navigate('/auth')}
+              className="h-[44px] md:h-[66.6667px] px-3 md:px-4 rounded-[0.6rem] pointer-events-auto transition-all duration-300"
+              style={{ background: 'rgba(26,187,240,0.1)', border: '1px solid rgba(26,187,240,0.4)', color: 'rgb(26,187,240)', fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', cursor: 'pointer' }}
+              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(26,187,240,0.2)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'rgba(26,187,240,0.1)')}
+            >
+              Đăng nhập
+            </button>
+          )}
+
           {/* Contact Button */}
           <a
             href={CONTACT_HREF}
